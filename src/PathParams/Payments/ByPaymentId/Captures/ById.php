@@ -1,0 +1,24 @@
+<?php
+
+declare(strict_types=1);
+
+namespace MollieSDK\PathParams\Payments\ByPaymentId\Captures;
+
+final class ById extends \Dmorenof\SdkRuntime\DTO
+{
+    public const array REQUIRED_FIELDS = [
+        'id',
+        'paymentId',
+    ];
+    public const array OPERATION_FIELDS = [
+        'path' => [
+            'id' => 'id',
+            'paymentId' => 'paymentId',
+        ],
+        'query' => [],
+        'header' => [],
+    ];
+
+    public string $id;
+    public string $paymentId;
+}

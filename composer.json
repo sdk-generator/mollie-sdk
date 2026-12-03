@@ -1,0 +1,49 @@
+{
+    "name": "sdk-generator/mollie-sdk",
+    "description": "Unofficial PHP SDK for the Mollie payments API (v2): payments, refunds, captures, chargebacks, customers, mandates, subscriptions, orders, shipments, payment links and terminals. Generated from Mollie's Postman collection.",
+    "type": "library",
+    "license": "MIT",
+    "homepage": "https://github.com/sdk-generator/mollie-sdk",
+    "keywords": [
+        "sdk",
+        "api-client",
+        "php",
+        "postman",
+        "sdk-runtime",
+        "mollie",
+        "payments",
+        "postman"
+    ],
+    "authors": [
+        {
+            "name": "David Moreno Falero",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "sdk-generator/sdk-runtime": "^1.16.0",
+        "php": "^8.4"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.5",
+        "phpstan/phpstan": "^2.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "MollieSDK\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "SdkTests\\": "Tests/"
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {}
+    },
+    "scripts": {
+        "test": "phpunit -c phpunit.xml",
+        "analyse": "phpstan analyse --no-progress --memory-limit=-1"
+    }
+}
