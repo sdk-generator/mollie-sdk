@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\GetParams\Methods;
 
-final class All extends \Dmorenof\SdkRuntime\DTO
+final class All extends \SDKGenerator\Runtime\DTO
 {
     public const array OPERATION_FIELDS = [
         'path' => [],

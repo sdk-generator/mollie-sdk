@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\Requests\Orders\ByOrderId\Lines\ById;
 
-final class Patch extends \Dmorenof\SdkRuntime\DTO
+final class Patch extends \SDKGenerator\Runtime\DTO
 {
     public mixed $discountAmount;
     public string $name;

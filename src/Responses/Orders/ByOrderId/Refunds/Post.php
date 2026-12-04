@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\Responses\Orders\ByOrderId\Refunds;
 
-final class Post extends \Dmorenof\SdkRuntime\DTO
+final class Post extends \SDKGenerator\Runtime\DTO
 {
     public \MollieSDK\DTOs\Link8 $_links;
     public string $detail;

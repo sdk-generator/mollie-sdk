@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\DTOs;
 
-final class Tracking extends \Dmorenof\SdkRuntime\DTO
+final class Tracking extends \SDKGenerator\Runtime\DTO
 {
     public string $carrier;
     public string $code;

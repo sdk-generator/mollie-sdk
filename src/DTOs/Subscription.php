@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\DTOs;
 
-final class Subscription extends \Dmorenof\SdkRuntime\DTO
+final class Subscription extends \SDKGenerator\Runtime\DTO
 {
     public \MollieSDK\DTOs\Link17 $_links;
     public \MollieSDK\DTOs\Amount $amount;

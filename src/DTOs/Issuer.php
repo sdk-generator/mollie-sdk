@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\DTOs;
 
-final class Issuer extends \Dmorenof\SdkRuntime\DTO
+final class Issuer extends \SDKGenerator\Runtime\DTO
 {
     public string $id;
     public \MollieSDK\DTOs\Image $image;

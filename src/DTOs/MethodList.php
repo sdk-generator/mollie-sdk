@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\DTOs;
 
-final class MethodList extends \Dmorenof\SdkRuntime\DTO
+final class MethodList extends \SDKGenerator\Runtime\DTO
 {
     public \MollieSDK\DTOs\Embedded2 $_embedded;
     public \MollieSDK\DTOs\Link5 $_links;

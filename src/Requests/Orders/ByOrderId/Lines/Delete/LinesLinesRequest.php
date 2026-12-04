@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\Requests\Orders\ByOrderId\Lines\Delete;
 
-final class LinesLinesRequest extends \Dmorenof\SdkRuntime\DTO
+final class LinesLinesRequest extends \SDKGenerator\Runtime\DTO
 {
     public string $id;
     public mixed $quantity;

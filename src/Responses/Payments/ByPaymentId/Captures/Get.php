@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\Responses\Payments\ByPaymentId\Captures;
 
-final class Get extends \Dmorenof\SdkRuntime\DTO
+final class Get extends \SDKGenerator\Runtime\DTO
 {
     public \MollieSDK\Responses\Payments\ByPaymentId\Captures\Get\CapturesEmbeddedResponse $_embedded;
     public \MollieSDK\DTOs\Link2 $_links;

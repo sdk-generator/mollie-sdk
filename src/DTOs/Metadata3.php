@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\DTOs;
 
-final class Metadata3 extends \Dmorenof\SdkRuntime\DTO
+final class Metadata3 extends \SDKGenerator\Runtime\DTO
 {
     public string $orderLineItemId;
 

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\DTOs;
 
-final class Amount extends \Dmorenof\SdkRuntime\DTO
+final class Amount extends \SDKGenerator\Runtime\DTO
 {
     public string $currency;
     public string $value;

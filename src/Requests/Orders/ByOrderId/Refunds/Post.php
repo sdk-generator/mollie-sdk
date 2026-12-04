@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\Requests\Orders\ByOrderId\Refunds;
 
-final class Post extends \Dmorenof\SdkRuntime\DTO
+final class Post extends \SDKGenerator\Runtime\DTO
 {
     public string $description;
     public \MollieSDK\Collections\Orders\ByOrderId\Refunds\Post\RefundsLinesCollection $lines;

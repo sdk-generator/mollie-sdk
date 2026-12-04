@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\DTOs;
 
-final class Mandate extends \Dmorenof\SdkRuntime\DTO
+final class Mandate extends \SDKGenerator\Runtime\DTO
 {
     public \MollieSDK\DTOs\Link15 $_links;
     public string $createdAt;

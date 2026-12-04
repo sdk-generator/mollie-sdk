@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\Requests\Orders\ByOrderId\Shipments\Post;
 
-final class ShipmentsLinesRequest extends \Dmorenof\SdkRuntime\DTO
+final class ShipmentsLinesRequest extends \SDKGenerator\Runtime\DTO
 {
     public \MollieSDK\DTOs\Amount $amount;
     public string $id;

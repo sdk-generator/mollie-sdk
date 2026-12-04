@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\Requests\Orders\ByOrderId;
 
-final class Patch extends \Dmorenof\SdkRuntime\DTO
+final class Patch extends \SDKGenerator\Runtime\DTO
 {
     public \MollieSDK\DTOs\Billing\Address2 $billingAddress;
     public \MollieSDK\DTOs\Metadata $metadata;

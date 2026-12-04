@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\Responses\Terminals\Get;
 
-final class TerminalsEmbeddedResponse extends \Dmorenof\SdkRuntime\DTO
+final class TerminalsEmbeddedResponse extends \SDKGenerator\Runtime\DTO
 {
     public \MollieSDK\Collections\Terminals\Get\Embedded\EmbeddedTerminalsCollection $terminals;
 }

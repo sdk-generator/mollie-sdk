@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\DTOs;
 
-final class Chargeback extends \Dmorenof\SdkRuntime\DTO
+final class Chargeback extends \SDKGenerator\Runtime\DTO
 {
     public \MollieSDK\DTOs\Embedded4 $_embedded;
     public \MollieSDK\DTOs\Link7 $_links;

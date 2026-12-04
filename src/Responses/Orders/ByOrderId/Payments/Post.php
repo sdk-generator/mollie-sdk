@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\Responses\Orders\ByOrderId\Payments;
 
-final class Post extends \Dmorenof\SdkRuntime\DTO
+final class Post extends \SDKGenerator\Runtime\DTO
 {
     public \MollieSDK\Responses\Orders\ByOrderId\Payments\Post\PaymentsLinksResponse $_links;
     public \MollieSDK\DTOs\Amount $amount;

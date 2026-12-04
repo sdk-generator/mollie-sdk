@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\DTOs;
 
-final class RefundList extends \Dmorenof\SdkRuntime\DTO
+final class RefundList extends \SDKGenerator\Runtime\DTO
 {
     public \MollieSDK\DTOs\Embedded3 $_embedded;
     public \MollieSDK\DTOs\Link2 $_links;

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\DTOs\Shipment;
 
-final class LinesDTO extends \Dmorenof\SdkRuntime\DTO
+final class LinesDTO extends \SDKGenerator\Runtime\DTO
 {
     public string $createdAt;
     public \MollieSDK\DTOs\Amount $discountAmount;

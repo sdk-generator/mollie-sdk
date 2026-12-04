@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\Responses\Terminals;
 
-final class Get extends \Dmorenof\SdkRuntime\DTO
+final class Get extends \SDKGenerator\Runtime\DTO
 {
     public \MollieSDK\Responses\Terminals\Get\TerminalsEmbeddedResponse $_embedded;
     public \MollieSDK\DTOs\Link2 $_links;

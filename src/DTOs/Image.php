@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\DTOs;
 
-final class Image extends \Dmorenof\SdkRuntime\DTO
+final class Image extends \SDKGenerator\Runtime\DTO
 {
     public string $size1x;
     public string $size2x;

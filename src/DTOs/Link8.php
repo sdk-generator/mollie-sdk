@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\DTOs;
 
-final class Link8 extends \Dmorenof\SdkRuntime\DTO
+final class Link8 extends \SDKGenerator\Runtime\DTO
 {
     public \MollieSDK\DTOs\SelfDTO $documentation;
 

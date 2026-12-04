@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\DTOs;
 
-final class QrCode extends \Dmorenof\SdkRuntime\DTO
+final class QrCode extends \SDKGenerator\Runtime\DTO
 {
     public int $height;
     public string $src;

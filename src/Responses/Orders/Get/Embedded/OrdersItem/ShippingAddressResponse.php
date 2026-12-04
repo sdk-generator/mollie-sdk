@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\Responses\Orders\Get\Embedded\OrdersItem;
 
-final class ShippingAddressResponse extends \Dmorenof\SdkRuntime\DTO
+final class ShippingAddressResponse extends \SDKGenerator\Runtime\DTO
 {
     public string $city;
     public string $country;

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\Responses\Orders\Get\Embedded\OrdersItem;
 
-final class OrdersItemLinesResponse extends \Dmorenof\SdkRuntime\DTO
+final class OrdersItemLinesResponse extends \SDKGenerator\Runtime\DTO
 {
     public \MollieSDK\Responses\Orders\Get\Embedded\OrdersItem\LinesItem\LinesItemLinksResponse $_links;
     public \MollieSDK\DTOs\Amount $amountCanceled;

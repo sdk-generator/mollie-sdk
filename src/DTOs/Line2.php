@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\DTOs;
 
-final class Line2 extends \Dmorenof\SdkRuntime\DTO
+final class Line2 extends \SDKGenerator\Runtime\DTO
 {
     public \MollieSDK\DTOs\Link14 $_links;
     public string $createdAt;
