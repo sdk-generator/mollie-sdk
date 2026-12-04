@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\DTOs;
 
-final class Line extends \Dmorenof\SdkRuntime\DTO
+final class Line extends \SDKGenerator\Runtime\DTO
 {
     public \MollieSDK\DTOs\Amount $amountCanceled;
     public \MollieSDK\DTOs\Amount $amountRefunded;

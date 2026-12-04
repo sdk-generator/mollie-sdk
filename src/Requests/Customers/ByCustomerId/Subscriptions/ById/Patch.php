@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\Requests\Customers\ByCustomerId\Subscriptions\ById;
 
-final class Patch extends \Dmorenof\SdkRuntime\DTO
+final class Patch extends \SDKGenerator\Runtime\DTO
 {
     public \MollieSDK\DTOs\Amount $amount;
     public string $description;

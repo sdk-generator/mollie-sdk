@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\PathParams\Customers\ByCustomerId\Subscriptions\BySubscriptionId;
 
-final class Payments extends \Dmorenof\SdkRuntime\DTO
+final class Payments extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'customerId',

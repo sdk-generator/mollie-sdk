@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\Responses\Payments\Post;
 
-final class PaymentsDetailsResponse extends \Dmorenof\SdkRuntime\DTO
+final class PaymentsDetailsResponse extends \SDKGenerator\Runtime\DTO
 {
     public string $consumerAccount;
     public string $consumerBic;

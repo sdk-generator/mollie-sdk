@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\Responses\Orders\Get\Embedded\OrdersItem\LinesItem;
 
-final class LinesItemMetadataResponse extends \Dmorenof\SdkRuntime\DTO
+final class LinesItemMetadataResponse extends \SDKGenerator\Runtime\DTO
 {
     public string $line_code;
     public string $orderLineItemId;

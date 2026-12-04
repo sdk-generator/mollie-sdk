@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\Requests\Orders\Post;
 
-final class OrdersLinesRequest extends \Dmorenof\SdkRuntime\DTO
+final class OrdersLinesRequest extends \SDKGenerator\Runtime\DTO
 {
     public string $category;
     public mixed $discountAmount;

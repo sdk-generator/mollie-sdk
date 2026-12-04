@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\Responses\Methods\ByMethodId\Get;
 
-final class ByMethodIdPricingResponse extends \Dmorenof\SdkRuntime\DTO
+final class ByMethodIdPricingResponse extends \SDKGenerator\Runtime\DTO
 {
     public string $description;
     public \MollieSDK\DTOs\Amount $fixed;

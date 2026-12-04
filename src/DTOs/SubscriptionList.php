@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\DTOs;
 
-final class SubscriptionList extends \Dmorenof\SdkRuntime\DTO
+final class SubscriptionList extends \SDKGenerator\Runtime\DTO
 {
     public \MollieSDK\DTOs\Embedded7 $_embedded;
     public \MollieSDK\DTOs\Link2 $_links;

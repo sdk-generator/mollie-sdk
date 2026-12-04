@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\Responses\Payments\ByPaymentId;
 
-final class Patch extends \Dmorenof\SdkRuntime\DTO
+final class Patch extends \SDKGenerator\Runtime\DTO
 {
     public \MollieSDK\DTOs\Link3 $_links;
     public \MollieSDK\DTOs\Amount $amount;

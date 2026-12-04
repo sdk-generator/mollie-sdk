@@ -39,7 +39,7 @@ use MollieSDK\Methods;
 use MollieSDK\MollieAPISDK;
 use MollieSDK\Payments;
 use MollieSDK\Requests\Payments\Post as NewPayment;
-use Dmorenof\SdkRuntime\Security\SecurityCredentials;
+use SDKGenerator\Runtime\Security\SecurityCredentials;
 
 $configuration = new Configuration();
 $configuration->securityCredentials = new SecurityCredentials(['bearerAuth' => getenv('MOLLIE_API_KEY') ?: 'test_...']);
@@ -82,7 +82,7 @@ The same example is in [examples/quickstart.php](examples/quickstart.php). Every
 ## Handling errors
 
 ```php
-use Dmorenof\SdkRuntime\ApiException;
+use SDKGenerator\Runtime\ApiException;
 
 try {
     // ... any call from the quick start

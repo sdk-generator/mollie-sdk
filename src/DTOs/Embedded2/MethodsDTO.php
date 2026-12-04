@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\DTOs\Embedded2;
 
-final class MethodsDTO extends \Dmorenof\SdkRuntime\DTO
+final class MethodsDTO extends \SDKGenerator\Runtime\DTO
 {
     public \MollieSDK\DTOs\Link4 $_links;
     public string $description;
@@ -24,7 +24,7 @@ final class MethodsDTO extends \Dmorenof\SdkRuntime\DTO
             'description' => is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'image' => $value instanceof \stdClass ? $this->image = new \MollieSDK\DTOs\Image($value) : parent::assignMember($name, $value),
-            'issuers' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->issuers = new \MollieSDK\Collections\Embedded2\MethodsItem\IssuersCollection(\Dmorenof\SdkRuntime\Hydrator::models($value, \MollieSDK\DTOs\Issuer::class)) : parent::assignMember($name, $value),
+            'issuers' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->issuers = new \MollieSDK\Collections\Embedded2\MethodsItem\IssuersCollection(\SDKGenerator\Runtime\Hydrator::models($value, \MollieSDK\DTOs\Issuer::class)) : parent::assignMember($name, $value),
             'maximumAmount' => $value === null || $value instanceof \stdClass ? $this->maximumAmount = $value === null ? null : new \MollieSDK\DTOs\Amount($value) : parent::assignMember($name, $value),
             'minimumAmount' => $value instanceof \stdClass ? $this->minimumAmount = new \MollieSDK\DTOs\Amount($value) : parent::assignMember($name, $value),
             'resource' => is_string($value) ? $this->resource = $value : parent::assignMember($name, $value),

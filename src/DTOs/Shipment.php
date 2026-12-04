@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\DTOs;
 
-final class Shipment extends \Dmorenof\SdkRuntime\DTO
+final class Shipment extends \SDKGenerator\Runtime\DTO
 {
     public \MollieSDK\DTOs\Link13 $_links;
     public string $createdAt;

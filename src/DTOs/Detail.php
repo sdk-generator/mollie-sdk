@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\DTOs;
 
-final class Detail extends \Dmorenof\SdkRuntime\DTO
+final class Detail extends \SDKGenerator\Runtime\DTO
 {
     public string $consumerAccount;
     public string $consumerBic;

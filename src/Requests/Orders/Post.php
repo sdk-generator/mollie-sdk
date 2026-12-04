@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\Requests\Orders;
 
-final class Post extends \Dmorenof\SdkRuntime\DTO
+final class Post extends \SDKGenerator\Runtime\DTO
 {
     public \MollieSDK\DTOs\Amount $amount;
     public \MollieSDK\DTOs\Billing\Address2 $billingAddress;

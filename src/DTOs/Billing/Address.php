@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\DTOs\Billing;
 
-final class Address extends \Dmorenof\SdkRuntime\DTO
+final class Address extends \SDKGenerator\Runtime\DTO
 {
     public string $city;
     public string $country;

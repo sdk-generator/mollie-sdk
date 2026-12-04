@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\DTOs\Embedded2\MethodsItem;
 
-final class PricingDTO extends \Dmorenof\SdkRuntime\DTO
+final class PricingDTO extends \SDKGenerator\Runtime\DTO
 {
     public string $description;
     public string $feeRegion;

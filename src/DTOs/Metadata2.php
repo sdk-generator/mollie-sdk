@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\DTOs;
 
-final class Metadata2 extends \Dmorenof\SdkRuntime\DTO
+final class Metadata2 extends \SDKGenerator\Runtime\DTO
 {
     public string $anotherProperty;
     public string $order_id;

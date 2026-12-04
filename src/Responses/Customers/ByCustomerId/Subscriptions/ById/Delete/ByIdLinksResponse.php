@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\Responses\Customers\ByCustomerId\Subscriptions\ById\Delete;
 
-final class ByIdLinksResponse extends \Dmorenof\SdkRuntime\DTO
+final class ByIdLinksResponse extends \SDKGenerator\Runtime\DTO
 {
     protected const array PROPERTY_MAP = [
         'self' => 'self_',

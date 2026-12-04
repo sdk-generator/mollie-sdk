@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\DTOs;
 
-final class Embedded4 extends \Dmorenof\SdkRuntime\DTO
+final class Embedded4 extends \SDKGenerator\Runtime\DTO
 {
     public \MollieSDK\DTOs\Payment $payment;
 

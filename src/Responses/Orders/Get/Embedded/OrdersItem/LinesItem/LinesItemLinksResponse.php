@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\Responses\Orders\Get\Embedded\OrdersItem\LinesItem;
 
-final class LinesItemLinksResponse extends \Dmorenof\SdkRuntime\DTO
+final class LinesItemLinksResponse extends \SDKGenerator\Runtime\DTO
 {
     public \MollieSDK\DTOs\SelfDTO $imageUrl;
     public \MollieSDK\DTOs\SelfDTO $productUrl;

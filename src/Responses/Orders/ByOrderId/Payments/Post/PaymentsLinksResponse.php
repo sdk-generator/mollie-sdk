@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\Responses\Orders\ByOrderId\Payments\Post;
 
-final class PaymentsLinksResponse extends \Dmorenof\SdkRuntime\DTO
+final class PaymentsLinksResponse extends \SDKGenerator\Runtime\DTO
 {
     protected const array PROPERTY_MAP = [
         'self' => 'self_',

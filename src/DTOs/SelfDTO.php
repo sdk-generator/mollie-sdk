@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\DTOs;
 
-final class SelfDTO extends \Dmorenof\SdkRuntime\DTO
+final class SelfDTO extends \SDKGenerator\Runtime\DTO
 {
     public string $href;
     public string $type;

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\Responses\Profiles\Me\Get;
 
-final class MeLinksResponse extends \Dmorenof\SdkRuntime\DTO
+final class MeLinksResponse extends \SDKGenerator\Runtime\DTO
 {
     protected const array PROPERTY_MAP = [
         'self' => 'self_',

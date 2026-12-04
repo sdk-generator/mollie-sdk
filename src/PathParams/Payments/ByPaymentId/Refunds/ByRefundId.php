@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\PathParams\Payments\ByPaymentId\Refunds;
 
-final class ByRefundId extends \Dmorenof\SdkRuntime\DTO
+final class ByRefundId extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'paymentId',

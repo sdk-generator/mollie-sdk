@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\DTOs;
 
-final class Capture extends \Dmorenof\SdkRuntime\DTO
+final class Capture extends \SDKGenerator\Runtime\DTO
 {
     public \MollieSDK\DTOs\Capture\LinksDTO $_links;
     public \MollieSDK\DTOs\Amount $amount;

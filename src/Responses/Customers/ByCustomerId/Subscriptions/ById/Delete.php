@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\Responses\Customers\ByCustomerId\Subscriptions\ById;
 
-final class Delete extends \Dmorenof\SdkRuntime\DTO
+final class Delete extends \SDKGenerator\Runtime\DTO
 {
     public \MollieSDK\Responses\Customers\ByCustomerId\Subscriptions\ById\Delete\ByIdLinksResponse $_links;
     public \MollieSDK\DTOs\Amount $amount;

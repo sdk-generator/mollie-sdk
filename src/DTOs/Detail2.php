@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\DTOs;
 
-final class Detail2 extends \Dmorenof\SdkRuntime\DTO
+final class Detail2 extends \SDKGenerator\Runtime\DTO
 {
     public string $cardAudience;
     public string $cardCountryCode;

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\Responses\Payments\ByPaymentId\Get;
 
-final class ByPaymentIdDetailsResponse extends \Dmorenof\SdkRuntime\DTO
+final class ByPaymentIdDetailsResponse extends \SDKGenerator\Runtime\DTO
 {
     public string $cardAudience;
     public string $cardCountryCode;

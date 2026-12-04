@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\DTOs;
 
-final class Refund extends \Dmorenof\SdkRuntime\DTO
+final class Refund extends \SDKGenerator\Runtime\DTO
 {
     public \MollieSDK\DTOs\Link6 $_links;
     public \MollieSDK\DTOs\Amount $amount;

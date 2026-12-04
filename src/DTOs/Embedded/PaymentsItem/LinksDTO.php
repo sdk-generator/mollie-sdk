@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\DTOs\Embedded\PaymentsItem;
 
-final class LinksDTO extends \Dmorenof\SdkRuntime\DTO
+final class LinksDTO extends \SDKGenerator\Runtime\DTO
 {
     protected const array PROPERTY_MAP = [
         'self' => 'self_',

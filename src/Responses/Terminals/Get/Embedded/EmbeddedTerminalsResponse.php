@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\Responses\Terminals\Get\Embedded;
 
-final class EmbeddedTerminalsResponse extends \Dmorenof\SdkRuntime\DTO
+final class EmbeddedTerminalsResponse extends \SDKGenerator\Runtime\DTO
 {
     public string $brand;
     public string $createdAt;

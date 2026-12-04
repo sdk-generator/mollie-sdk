@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\DTOs;
 
-final class PaymentList extends \Dmorenof\SdkRuntime\DTO
+final class PaymentList extends \SDKGenerator\Runtime\DTO
 {
     public \MollieSDK\DTOs\Embedded $_embedded;
     public \MollieSDK\DTOs\Link2 $_links;
