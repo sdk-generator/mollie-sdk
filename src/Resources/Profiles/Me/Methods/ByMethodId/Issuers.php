@@ -21,7 +21,7 @@ final class Issuers extends \MollieSDK\Client
      */
     public function deleteById(\MollieSDK\PathParams\Profiles\Me\Methods\ByMethodId\Issuers\ById $identifier): void
     {
-        $this->executeArguments(self::operation(self::DELETE_BY_ID), path: $identifier);
+        $this->executeInputs(self::operation(self::DELETE_BY_ID), path: $identifier);
         return;
     }
 
@@ -40,7 +40,7 @@ final class Issuers extends \MollieSDK\Client
      */
     public function postById(\MollieSDK\PathParams\Profiles\Me\Methods\ByMethodId\Issuers\ById $identifier): void
     {
-        $this->executeArguments(self::operation(self::POST_BY_ID), path: $identifier);
+        $this->executeInputs(self::operation(self::POST_BY_ID), path: $identifier);
         return;
     }
 }

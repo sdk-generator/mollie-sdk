@@ -24,7 +24,7 @@ final class Payments extends \MollieSDK\Client
     public function get(string $customerId): \MollieSDK\DTOs\PaymentList
     {
         /** @var \MollieSDK\DTOs\PaymentList $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['customerId' => $customerId]);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['customerId' => $customerId]);
         return $result;
     }
 
@@ -42,7 +42,7 @@ final class Payments extends \MollieSDK\Client
         'responseType' => '\\MollieSDK\\Responses\\Customers\\ByCustomerId\\Payments\\Post',
         'responseMediaType' => 'application/hal+json',
         'requestBody' => [
-            'type' => '\\MollieSDK\\Requests\\Customers\\ByCustomerId\\Payments\\Post',
+            'type' => '\\MollieSDK\\DTOs\\Customers\\ByCustomerId\\Payments\\Post',
             'nullable' => false,
             'required' => true,
             'rules' => [],
@@ -52,10 +52,10 @@ final class Payments extends \MollieSDK\Client
     /**
      * Create customer payment
      */
-    public function post(string $customerId, \MollieSDK\Requests\Customers\ByCustomerId\Payments\Post $payload): \MollieSDK\Responses\Customers\ByCustomerId\Payments\Post
+    public function post(string $customerId, \MollieSDK\DTOs\Customers\ByCustomerId\Payments\Post $body): \MollieSDK\Responses\Customers\ByCustomerId\Payments\Post
     {
         /** @var \MollieSDK\Responses\Customers\ByCustomerId\Payments\Post $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload, path: ['customerId' => $customerId]);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['customerId' => $customerId], body: $body);
         return $result;
     }
 }

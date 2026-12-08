@@ -24,7 +24,7 @@ final class Mandates extends \MollieSDK\Client
     public function get(string $customerId): \MollieSDK\Responses\Customers\ByCustomerId\Mandates\Get
     {
         /** @var \MollieSDK\Responses\Customers\ByCustomerId\Mandates\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['customerId' => $customerId]);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['customerId' => $customerId]);
         return $result;
     }
 
@@ -42,7 +42,7 @@ final class Mandates extends \MollieSDK\Client
         'responseType' => '\\MollieSDK\\DTOs\\Mandate',
         'responseMediaType' => 'application/hal+json',
         'requestBody' => [
-            'type' => '\\MollieSDK\\Requests\\Customers\\ByCustomerId\\Mandates\\Post',
+            'type' => '\\MollieSDK\\DTOs\\Customers\\ByCustomerId\\Mandates\\Post',
             'nullable' => false,
             'required' => true,
             'rules' => [],
@@ -52,10 +52,10 @@ final class Mandates extends \MollieSDK\Client
     /**
      * Create mandate
      */
-    public function post(string $customerId, \MollieSDK\Requests\Customers\ByCustomerId\Mandates\Post $payload): \MollieSDK\DTOs\Mandate
+    public function post(string $customerId, \MollieSDK\DTOs\Customers\ByCustomerId\Mandates\Post $body): \MollieSDK\DTOs\Mandate
     {
         /** @var \MollieSDK\DTOs\Mandate $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload, path: ['customerId' => $customerId]);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['customerId' => $customerId], body: $body);
         return $result;
     }
 
@@ -77,7 +77,7 @@ final class Mandates extends \MollieSDK\Client
      */
     public function deleteById(\MollieSDK\PathParams\Customers\ByCustomerId\Mandates\ById $identifier): void
     {
-        $this->executeArguments(self::operation(self::DELETE_BY_ID), path: $identifier);
+        $this->executeInputs(self::operation(self::DELETE_BY_ID), path: $identifier);
         return;
     }
 
@@ -99,7 +99,7 @@ final class Mandates extends \MollieSDK\Client
     public function getById(\MollieSDK\PathParams\Customers\ByCustomerId\Mandates\ById $identifier): \MollieSDK\DTOs\Mandate
     {
         /** @var \MollieSDK\DTOs\Mandate $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: $identifier);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: $identifier);
         return $result;
     }
 }

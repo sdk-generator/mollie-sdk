@@ -15,7 +15,7 @@ final class Sessions extends \MollieSDK\Client
             ],
         ],
         'requestBody' => [
-            'type' => '\\MollieSDK\\Requests\\Wallets\\Applepay\\Sessions\\Post',
+            'type' => '\\MollieSDK\\DTOs\\Wallets\\Applepay\\Sessions\\Post',
             'nullable' => false,
             'required' => true,
             'rules' => [],
@@ -25,9 +25,9 @@ final class Sessions extends \MollieSDK\Client
     /**
      * Request Apple Pay Payment Session
      */
-    public function post(\MollieSDK\Requests\Wallets\Applepay\Sessions\Post $payload): void
+    public function post(\MollieSDK\DTOs\Wallets\Applepay\Sessions\Post $body): void
     {
-        $this->executeBody(self::operation(self::POST), $payload);
+        $this->executeInputs(self::operation(self::POST), body: $body);
         return;
     }
 }

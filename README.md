@@ -38,7 +38,7 @@ use MollieSDK\DTOs\Amount;
 use MollieSDK\Methods;
 use MollieSDK\MollieAPISDK;
 use MollieSDK\Payments;
-use MollieSDK\Requests\Payments\Post as NewPayment;
+use MollieSDK\DTOs\Payments\Post as NewPayment;
 use SDKGenerator\Runtime\Security\SecurityCredentials;
 
 $configuration = new Configuration();
@@ -102,7 +102,7 @@ try {
 - You need a Mollie account and an API key (Dashboard, Developers, API keys). Use the `test_` key while you try it: test payments move no money.
 - A Postman collection shows examples, not a contract: fields are typed from the saved answers, and none is required. Mollie has deprecated this collection in favour of one on Postman Cloud, so newer API features are not in it (and Mollie now recommends the Payments API over the Orders API).
 - Not run against the live service: it needs an API key. The SDK is checked by generation, PHPStan at the maximum level and loading every class.
-- Version `0.1.0` is a first release: the API of the SDK follows the source description, and a regenerated one can rename classes. Pin a version.
+- The public SDK follows the API contract. Pin a compatible version and review the changelog before upgrading.
 
 ## Documentation
 

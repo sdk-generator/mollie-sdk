@@ -19,9 +19,9 @@ final class Shipments extends \MollieSDK\MollieAPISDK
     /**
      * Create shipment
      */
-    public static function post(string $orderId, \MollieSDK\Requests\Orders\ByOrderId\Shipments\Post $payload): \MollieSDK\DTOs\Shipment
+    public static function post(string $orderId, \MollieSDK\DTOs\Orders\ByOrderId\Shipments\Post $body): \MollieSDK\DTOs\Shipment
     {
-        return self::client()->resource(\MollieSDK\Resources\Orders\ByOrderId\Shipments::class)->post($orderId, $payload);
+        return self::client()->resource(\MollieSDK\Resources\Orders\ByOrderId\Shipments::class)->post($orderId, $body);
     }
 
     /** GET /orders/{orderId}/shipments/{id} [operationId: getShipment] */
@@ -37,8 +37,8 @@ final class Shipments extends \MollieSDK\MollieAPISDK
     /**
      * Update shipment
      */
-    public static function patchById(\MollieSDK\PathParams\Orders\ByOrderId\Shipments\ById $identifier, \MollieSDK\Requests\Orders\ByOrderId\Shipments\ById\Patch $payload): \MollieSDK\DTOs\Shipment
+    public static function patchById(\MollieSDK\PathParams\Orders\ByOrderId\Shipments\ById $identifier, \MollieSDK\DTOs\Orders\ByOrderId\Shipments\ById\Patch $body): \MollieSDK\DTOs\Shipment
     {
-        return self::client()->resource(\MollieSDK\Resources\Orders\ByOrderId\Shipments::class)->patchById($identifier, $payload);
+        return self::client()->resource(\MollieSDK\Resources\Orders\ByOrderId\Shipments::class)->patchById($identifier, $body);
     }
 }

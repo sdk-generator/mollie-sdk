@@ -24,7 +24,7 @@ final class Orders extends \MollieSDK\Client
     public function get(): \MollieSDK\Responses\Orders\Get
     {
         /** @var \MollieSDK\Responses\Orders\Get $result */
-        $result = $this->executeOperation(self::operation(self::GET));
+        $result = $this->executeInputs(self::operation(self::GET));
         return $result;
     }
 
@@ -42,7 +42,7 @@ final class Orders extends \MollieSDK\Client
         'responseType' => '\\MollieSDK\\DTOs\\Order',
         'responseMediaType' => 'application/hal+json',
         'requestBody' => [
-            'type' => '\\MollieSDK\\Requests\\Orders\\Post',
+            'type' => '\\MollieSDK\\DTOs\\Orders\\Post',
             'nullable' => false,
             'required' => true,
             'rules' => [],
@@ -52,10 +52,10 @@ final class Orders extends \MollieSDK\Client
     /**
      * Create order
      */
-    public function post(\MollieSDK\Requests\Orders\Post $payload): \MollieSDK\DTOs\Order
+    public function post(\MollieSDK\DTOs\Orders\Post $body): \MollieSDK\DTOs\Order
     {
         /** @var \MollieSDK\DTOs\Order $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -77,7 +77,7 @@ final class Orders extends \MollieSDK\Client
      */
     public function deleteByOrderId(string $orderId): void
     {
-        $this->executeArguments(self::operation(self::DELETE_BY_ORDER_ID), path: ['orderId' => $orderId]);
+        $this->executeInputs(self::operation(self::DELETE_BY_ORDER_ID), path: ['orderId' => $orderId]);
         return;
     }
 
@@ -99,7 +99,7 @@ final class Orders extends \MollieSDK\Client
     public function getByOrderId(string $orderId): \MollieSDK\Responses\Orders\ByOrderId\Get
     {
         /** @var \MollieSDK\Responses\Orders\ByOrderId\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ORDER_ID), path: ['orderId' => $orderId]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ORDER_ID), path: ['orderId' => $orderId]);
         return $result;
     }
 
@@ -114,7 +114,7 @@ final class Orders extends \MollieSDK\Client
         'responseType' => '\\MollieSDK\\DTOs\\Order',
         'responseMediaType' => 'application/hal+json',
         'requestBody' => [
-            'type' => '\\MollieSDK\\Requests\\Orders\\ByOrderId\\Patch',
+            'type' => '\\MollieSDK\\DTOs\\Orders\\ByOrderId\\Patch',
             'nullable' => false,
             'required' => true,
             'rules' => [],
@@ -124,10 +124,10 @@ final class Orders extends \MollieSDK\Client
     /**
      * Update order
      */
-    public function patchByOrderId(string $orderId, \MollieSDK\Requests\Orders\ByOrderId\Patch $payload): \MollieSDK\DTOs\Order
+    public function patchByOrderId(string $orderId, \MollieSDK\DTOs\Orders\ByOrderId\Patch $body): \MollieSDK\DTOs\Order
     {
         /** @var \MollieSDK\DTOs\Order $result */
-        $result = $this->executeBody(self::operation(self::PATCH_BY_ORDER_ID), $payload, path: ['orderId' => $orderId]);
+        $result = $this->executeInputs(self::operation(self::PATCH_BY_ORDER_ID), path: ['orderId' => $orderId], body: $body);
         return $result;
     }
 }

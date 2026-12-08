@@ -42,7 +42,7 @@ final class PaymentLinks extends \MollieSDK\Client
     public function get(): \MollieSDK\DTOs\Payment\LinkList
     {
         /** @var \MollieSDK\DTOs\Payment\LinkList $result */
-        $result = $this->executeOperation(self::operation(self::GET));
+        $result = $this->executeInputs(self::operation(self::GET));
         return $result;
     }
 
@@ -60,7 +60,7 @@ final class PaymentLinks extends \MollieSDK\Client
         'responseType' => '\\MollieSDK\\DTOs\\Payment\\Link',
         'responseMediaType' => 'application/hal+json',
         'requestBody' => [
-            'type' => '\\MollieSDK\\Requests\\PaymentLinks\\Post',
+            'type' => '\\MollieSDK\\DTOs\\PaymentLinks\\Post',
             'nullable' => false,
             'required' => true,
             'rules' => [],
@@ -70,10 +70,10 @@ final class PaymentLinks extends \MollieSDK\Client
     /**
      * Create payment link
      */
-    public function post(\MollieSDK\Requests\PaymentLinks\Post $payload): \MollieSDK\DTOs\Payment\Link
+    public function post(\MollieSDK\DTOs\PaymentLinks\Post $body): \MollieSDK\DTOs\Payment\Link
     {
         /** @var \MollieSDK\DTOs\Payment\Link $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -95,7 +95,7 @@ final class PaymentLinks extends \MollieSDK\Client
     public function getById(string $id): \MollieSDK\DTOs\Payment\Link
     {
         /** @var \MollieSDK\DTOs\Payment\Link $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: ['id' => $id]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: ['id' => $id]);
         return $result;
     }
 }

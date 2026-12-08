@@ -20,7 +20,7 @@ final class Refunds extends \MollieSDK\Client
         'responseType' => '\\MollieSDK\\Responses\\Orders\\ByOrderId\\Refunds\\Post',
         'responseMediaType' => 'application/hal+json',
         'requestBody' => [
-            'type' => '\\MollieSDK\\Requests\\Orders\\ByOrderId\\Refunds\\Post',
+            'type' => '\\MollieSDK\\DTOs\\Orders\\ByOrderId\\Refunds\\Post',
             'nullable' => false,
             'required' => true,
             'rules' => [],
@@ -30,10 +30,10 @@ final class Refunds extends \MollieSDK\Client
     /**
      * Create order refund
      */
-    public function post(string $orderId, \MollieSDK\Requests\Orders\ByOrderId\Refunds\Post $payload): \MollieSDK\Responses\Orders\ByOrderId\Refunds\Post
+    public function post(string $orderId, \MollieSDK\DTOs\Orders\ByOrderId\Refunds\Post $body): \MollieSDK\Responses\Orders\ByOrderId\Refunds\Post
     {
         /** @var \MollieSDK\Responses\Orders\ByOrderId\Refunds\Post $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload, path: ['orderId' => $orderId]);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['orderId' => $orderId], body: $body);
         return $result;
     }
 }

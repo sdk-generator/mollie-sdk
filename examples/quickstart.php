@@ -9,7 +9,7 @@ use MollieSDK\DTOs\Amount;
 use MollieSDK\Methods;
 use MollieSDK\MollieAPISDK;
 use MollieSDK\Payments;
-use MollieSDK\Requests\Payments\Post as NewPayment;
+use MollieSDK\DTOs\Payments\Post as NewPayment;
 use SDKGenerator\Runtime\Security\SecurityCredentials;
 
 $configuration = new Configuration();

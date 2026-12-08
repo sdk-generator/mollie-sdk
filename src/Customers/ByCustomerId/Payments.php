@@ -19,8 +19,8 @@ final class Payments extends \MollieSDK\MollieAPISDK
     /**
      * Create customer payment
      */
-    public static function post(string $customerId, \MollieSDK\Requests\Customers\ByCustomerId\Payments\Post $payload): \MollieSDK\Responses\Customers\ByCustomerId\Payments\Post
+    public static function post(string $customerId, \MollieSDK\DTOs\Customers\ByCustomerId\Payments\Post $body): \MollieSDK\Responses\Customers\ByCustomerId\Payments\Post
     {
-        return self::client()->resource(\MollieSDK\Resources\Customers\ByCustomerId\Payments::class)->post($customerId, $payload);
+        return self::client()->resource(\MollieSDK\Resources\Customers\ByCustomerId\Payments::class)->post($customerId, $body);
     }
 }

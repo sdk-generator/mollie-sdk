@@ -24,7 +24,7 @@ final class Terminals extends \MollieSDK\Client
     public function get(): \MollieSDK\Responses\Terminals\Get
     {
         /** @var \MollieSDK\Responses\Terminals\Get $result */
-        $result = $this->executeOperation(self::operation(self::GET));
+        $result = $this->executeInputs(self::operation(self::GET));
         return $result;
     }
 
@@ -46,7 +46,7 @@ final class Terminals extends \MollieSDK\Client
     public function getByTerminalId(string $terminalId): \MollieSDK\Responses\Terminals\ByTerminalId\Get
     {
         /** @var \MollieSDK\Responses\Terminals\ByTerminalId\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_TERMINAL_ID), path: ['terminalId' => $terminalId]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_TERMINAL_ID), path: ['terminalId' => $terminalId]);
         return $result;
     }
 }

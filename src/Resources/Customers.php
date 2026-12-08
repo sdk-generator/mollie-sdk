@@ -24,7 +24,7 @@ final class Customers extends \MollieSDK\Client
     public function get(): \MollieSDK\Responses\Customers\Get
     {
         /** @var \MollieSDK\Responses\Customers\Get $result */
-        $result = $this->executeOperation(self::operation(self::GET));
+        $result = $this->executeInputs(self::operation(self::GET));
         return $result;
     }
 
@@ -42,7 +42,7 @@ final class Customers extends \MollieSDK\Client
         'responseType' => '\\MollieSDK\\DTOs\\Customer',
         'responseMediaType' => 'application/hal+json',
         'requestBody' => [
-            'type' => '\\MollieSDK\\Requests\\Customers\\Post',
+            'type' => '\\MollieSDK\\DTOs\\Customers\\Post',
             'nullable' => false,
             'required' => true,
             'rules' => [],
@@ -52,10 +52,10 @@ final class Customers extends \MollieSDK\Client
     /**
      * Create customer
      */
-    public function post(\MollieSDK\Requests\Customers\Post $payload): \MollieSDK\DTOs\Customer
+    public function post(\MollieSDK\DTOs\Customers\Post $body): \MollieSDK\DTOs\Customer
     {
         /** @var \MollieSDK\DTOs\Customer $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -77,7 +77,7 @@ final class Customers extends \MollieSDK\Client
      */
     public function deleteByCustomerId(string $customerId): void
     {
-        $this->executeArguments(self::operation(self::DELETE_BY_CUSTOMER_ID), path: ['customerId' => $customerId]);
+        $this->executeInputs(self::operation(self::DELETE_BY_CUSTOMER_ID), path: ['customerId' => $customerId]);
         return;
     }
 
@@ -99,7 +99,7 @@ final class Customers extends \MollieSDK\Client
     public function getByCustomerId(string $customerId): \MollieSDK\DTOs\Customer
     {
         /** @var \MollieSDK\DTOs\Customer $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_CUSTOMER_ID), path: ['customerId' => $customerId]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_CUSTOMER_ID), path: ['customerId' => $customerId]);
         return $result;
     }
 
@@ -114,7 +114,7 @@ final class Customers extends \MollieSDK\Client
         'responseType' => '\\MollieSDK\\DTOs\\Customer',
         'responseMediaType' => 'application/hal+json',
         'requestBody' => [
-            'type' => '\\MollieSDK\\Requests\\Customers\\ByCustomerId\\Patch',
+            'type' => '\\MollieSDK\\DTOs\\Customers\\ByCustomerId\\Patch',
             'nullable' => false,
             'required' => true,
             'rules' => [],
@@ -124,10 +124,10 @@ final class Customers extends \MollieSDK\Client
     /**
      * Update customer
      */
-    public function patchByCustomerId(string $customerId, \MollieSDK\Requests\Customers\ByCustomerId\Patch $payload): \MollieSDK\DTOs\Customer
+    public function patchByCustomerId(string $customerId, \MollieSDK\DTOs\Customers\ByCustomerId\Patch $body): \MollieSDK\DTOs\Customer
     {
         /** @var \MollieSDK\DTOs\Customer $result */
-        $result = $this->executeBody(self::operation(self::PATCH_BY_CUSTOMER_ID), $payload, path: ['customerId' => $customerId]);
+        $result = $this->executeInputs(self::operation(self::PATCH_BY_CUSTOMER_ID), path: ['customerId' => $customerId], body: $body);
         return $result;
     }
 }

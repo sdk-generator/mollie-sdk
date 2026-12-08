@@ -24,7 +24,7 @@ final class Subscriptions extends \MollieSDK\Client
     public function get(string $customerId): \MollieSDK\DTOs\SubscriptionList
     {
         /** @var \MollieSDK\DTOs\SubscriptionList $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['customerId' => $customerId]);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['customerId' => $customerId]);
         return $result;
     }
 
@@ -42,7 +42,7 @@ final class Subscriptions extends \MollieSDK\Client
         'responseType' => '\\MollieSDK\\DTOs\\Subscription',
         'responseMediaType' => 'application/hal+json',
         'requestBody' => [
-            'type' => '\\MollieSDK\\Requests\\Customers\\ByCustomerId\\Subscriptions\\Post',
+            'type' => '\\MollieSDK\\DTOs\\Customers\\ByCustomerId\\Subscriptions\\Post',
             'nullable' => false,
             'required' => true,
             'rules' => [],
@@ -52,10 +52,10 @@ final class Subscriptions extends \MollieSDK\Client
     /**
      * Create subscription
      */
-    public function post(string $customerId, \MollieSDK\Requests\Customers\ByCustomerId\Subscriptions\Post $payload): \MollieSDK\DTOs\Subscription
+    public function post(string $customerId, \MollieSDK\DTOs\Customers\ByCustomerId\Subscriptions\Post $body): \MollieSDK\DTOs\Subscription
     {
         /** @var \MollieSDK\DTOs\Subscription $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload, path: ['customerId' => $customerId]);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['customerId' => $customerId], body: $body);
         return $result;
     }
 
@@ -77,7 +77,7 @@ final class Subscriptions extends \MollieSDK\Client
     public function deleteById(\MollieSDK\PathParams\Customers\ByCustomerId\Subscriptions\ById $identifier): \MollieSDK\Responses\Customers\ByCustomerId\Subscriptions\ById\Delete
     {
         /** @var \MollieSDK\Responses\Customers\ByCustomerId\Subscriptions\ById\Delete $result */
-        $result = $this->executeArguments(self::operation(self::DELETE_BY_ID), path: $identifier);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_ID), path: $identifier);
         return $result;
     }
 
@@ -99,7 +99,7 @@ final class Subscriptions extends \MollieSDK\Client
     public function getById(\MollieSDK\PathParams\Customers\ByCustomerId\Subscriptions\ById $identifier): \MollieSDK\DTOs\Subscription
     {
         /** @var \MollieSDK\DTOs\Subscription $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: $identifier);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: $identifier);
         return $result;
     }
 
@@ -114,7 +114,7 @@ final class Subscriptions extends \MollieSDK\Client
         'responseType' => '\\MollieSDK\\DTOs\\Subscription',
         'responseMediaType' => 'application/hal+json',
         'requestBody' => [
-            'type' => '\\MollieSDK\\Requests\\Customers\\ByCustomerId\\Subscriptions\\ById\\Patch',
+            'type' => '\\MollieSDK\\DTOs\\Customers\\ByCustomerId\\Subscriptions\\ById\\Patch',
             'nullable' => false,
             'required' => true,
             'rules' => [],
@@ -124,10 +124,10 @@ final class Subscriptions extends \MollieSDK\Client
     /**
      * Update subscription
      */
-    public function patchById(\MollieSDK\PathParams\Customers\ByCustomerId\Subscriptions\ById $identifier, \MollieSDK\Requests\Customers\ByCustomerId\Subscriptions\ById\Patch $payload): \MollieSDK\DTOs\Subscription
+    public function patchById(\MollieSDK\PathParams\Customers\ByCustomerId\Subscriptions\ById $identifier, \MollieSDK\DTOs\Customers\ByCustomerId\Subscriptions\ById\Patch $body): \MollieSDK\DTOs\Subscription
     {
         /** @var \MollieSDK\DTOs\Subscription $result */
-        $result = $this->executeBody(self::operation(self::PATCH_BY_ID), $payload, path: $identifier);
+        $result = $this->executeInputs(self::operation(self::PATCH_BY_ID), path: $identifier, body: $body);
         return $result;
     }
 }

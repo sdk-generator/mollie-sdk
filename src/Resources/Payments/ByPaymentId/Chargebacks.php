@@ -24,7 +24,7 @@ final class Chargebacks extends \MollieSDK\Client
     public function get(string $paymentId): \MollieSDK\DTOs\ChargebackList
     {
         /** @var \MollieSDK\DTOs\ChargebackList $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['paymentId' => $paymentId]);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['paymentId' => $paymentId]);
         return $result;
     }
 
@@ -46,7 +46,7 @@ final class Chargebacks extends \MollieSDK\Client
     public function getById(\MollieSDK\PathParams\Payments\ByPaymentId\Chargebacks\ById $identifier): \MollieSDK\Responses\Payments\ByPaymentId\Chargebacks\ById\Get
     {
         /** @var \MollieSDK\Responses\Payments\ByPaymentId\Chargebacks\ById\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: $identifier);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: $identifier);
         return $result;
     }
 }

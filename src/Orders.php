@@ -19,9 +19,9 @@ final class Orders extends \MollieSDK\MollieAPISDK
     /**
      * Create order
      */
-    public static function post(\MollieSDK\Requests\Orders\Post $payload): \MollieSDK\DTOs\Order
+    public static function post(\MollieSDK\DTOs\Orders\Post $body): \MollieSDK\DTOs\Order
     {
-        return self::client()->resource(\MollieSDK\Resources\Orders::class)->post($payload);
+        return self::client()->resource(\MollieSDK\Resources\Orders::class)->post($body);
     }
 
     /** DELETE /orders/{orderId} [operationId: cancelOrder] */
@@ -46,8 +46,8 @@ final class Orders extends \MollieSDK\MollieAPISDK
     /**
      * Update order
      */
-    public static function patchByOrderId(string $orderId, \MollieSDK\Requests\Orders\ByOrderId\Patch $payload): \MollieSDK\DTOs\Order
+    public static function patchByOrderId(string $orderId, \MollieSDK\DTOs\Orders\ByOrderId\Patch $body): \MollieSDK\DTOs\Order
     {
-        return self::client()->resource(\MollieSDK\Resources\Orders::class)->patchByOrderId($orderId, $payload);
+        return self::client()->resource(\MollieSDK\Resources\Orders::class)->patchByOrderId($orderId, $body);
     }
 }

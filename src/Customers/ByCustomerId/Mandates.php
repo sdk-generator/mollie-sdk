@@ -19,9 +19,9 @@ final class Mandates extends \MollieSDK\MollieAPISDK
     /**
      * Create mandate
      */
-    public static function post(string $customerId, \MollieSDK\Requests\Customers\ByCustomerId\Mandates\Post $payload): \MollieSDK\DTOs\Mandate
+    public static function post(string $customerId, \MollieSDK\DTOs\Customers\ByCustomerId\Mandates\Post $body): \MollieSDK\DTOs\Mandate
     {
-        return self::client()->resource(\MollieSDK\Resources\Customers\ByCustomerId\Mandates::class)->post($customerId, $payload);
+        return self::client()->resource(\MollieSDK\Resources\Customers\ByCustomerId\Mandates::class)->post($customerId, $body);
     }
 
     /** DELETE /customers/{customerId}/mandates/{id} [operationId: revokeMandate] */

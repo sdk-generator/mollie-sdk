@@ -19,9 +19,9 @@ final class Subscriptions extends \MollieSDK\MollieAPISDK
     /**
      * Create subscription
      */
-    public static function post(string $customerId, \MollieSDK\Requests\Customers\ByCustomerId\Subscriptions\Post $payload): \MollieSDK\DTOs\Subscription
+    public static function post(string $customerId, \MollieSDK\DTOs\Customers\ByCustomerId\Subscriptions\Post $body): \MollieSDK\DTOs\Subscription
     {
-        return self::client()->resource(\MollieSDK\Resources\Customers\ByCustomerId\Subscriptions::class)->post($customerId, $payload);
+        return self::client()->resource(\MollieSDK\Resources\Customers\ByCustomerId\Subscriptions::class)->post($customerId, $body);
     }
 
     /** DELETE /customers/{customerId}/subscriptions/{id} [operationId: cancelSubscription] */
@@ -46,8 +46,8 @@ final class Subscriptions extends \MollieSDK\MollieAPISDK
     /**
      * Update subscription
      */
-    public static function patchById(\MollieSDK\PathParams\Customers\ByCustomerId\Subscriptions\ById $identifier, \MollieSDK\Requests\Customers\ByCustomerId\Subscriptions\ById\Patch $payload): \MollieSDK\DTOs\Subscription
+    public static function patchById(\MollieSDK\PathParams\Customers\ByCustomerId\Subscriptions\ById $identifier, \MollieSDK\DTOs\Customers\ByCustomerId\Subscriptions\ById\Patch $body): \MollieSDK\DTOs\Subscription
     {
-        return self::client()->resource(\MollieSDK\Resources\Customers\ByCustomerId\Subscriptions::class)->patchById($identifier, $payload);
+        return self::client()->resource(\MollieSDK\Resources\Customers\ByCustomerId\Subscriptions::class)->patchById($identifier, $body);
     }
 }

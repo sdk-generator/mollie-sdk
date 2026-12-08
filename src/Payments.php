@@ -19,9 +19,9 @@ final class Payments extends \MollieSDK\MollieAPISDK
     /**
      * Create payment
      */
-    public static function post(\MollieSDK\Requests\Payments\Post $payload): \MollieSDK\Responses\Payments\Post
+    public static function post(\MollieSDK\DTOs\Payments\Post $body): \MollieSDK\Responses\Payments\Post
     {
-        return self::client()->resource(\MollieSDK\Resources\Payments::class)->post($payload);
+        return self::client()->resource(\MollieSDK\Resources\Payments::class)->post($body);
     }
 
     /** DELETE /payments/{paymentId} [operationId: cancelPayment] */
@@ -46,8 +46,8 @@ final class Payments extends \MollieSDK\MollieAPISDK
     /**
      * Update payment
      */
-    public static function patchByPaymentId(string $paymentId, \MollieSDK\Requests\Payments\ByPaymentId\Patch $payload): \MollieSDK\Responses\Payments\ByPaymentId\Patch
+    public static function patchByPaymentId(string $paymentId, \MollieSDK\DTOs\Payments\ByPaymentId\Patch $body): \MollieSDK\Responses\Payments\ByPaymentId\Patch
     {
-        return self::client()->resource(\MollieSDK\Resources\Payments::class)->patchByPaymentId($paymentId, $payload);
+        return self::client()->resource(\MollieSDK\Resources\Payments::class)->patchByPaymentId($paymentId, $body);
     }
 }

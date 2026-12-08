@@ -24,7 +24,7 @@ final class Methods extends \MollieSDK\Client
      */
     public function deleteById(string $id): void
     {
-        $this->executeArguments(self::operation(self::DELETE_BY_ID), path: ['id' => $id]);
+        $this->executeInputs(self::operation(self::DELETE_BY_ID), path: ['id' => $id]);
         return;
     }
 
@@ -49,7 +49,7 @@ final class Methods extends \MollieSDK\Client
     public function postById(string $id): \MollieSDK\Responses\Profiles\Me\Methods\ById\Post
     {
         /** @var \MollieSDK\Responses\Profiles\Me\Methods\ById\Post $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_ID), path: ['id' => $id]);
+        $result = $this->executeInputs(self::operation(self::POST_BY_ID), path: ['id' => $id]);
         return $result;
     }
 }

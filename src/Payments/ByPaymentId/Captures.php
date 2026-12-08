@@ -19,9 +19,9 @@ final class Captures extends \MollieSDK\MollieAPISDK
     /**
      * Create capture
      */
-    public static function post(string $paymentId, \MollieSDK\Requests\Payments\ByPaymentId\Captures\Post $payload): \MollieSDK\Responses\Payments\ByPaymentId\Captures\Post
+    public static function post(string $paymentId, \MollieSDK\DTOs\Payments\ByPaymentId\Captures\Post $body): \MollieSDK\Responses\Payments\ByPaymentId\Captures\Post
     {
-        return self::client()->resource(\MollieSDK\Resources\Payments\ByPaymentId\Captures::class)->post($paymentId, $payload);
+        return self::client()->resource(\MollieSDK\Resources\Payments\ByPaymentId\Captures::class)->post($paymentId, $body);
     }
 
     /** GET /payments/{paymentId}/captures/{id} [operationId: getCapture] */
