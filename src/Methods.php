@@ -10,9 +10,9 @@ final class Methods extends \MollieSDK\MollieAPISDK
     /**
      * List payment methods
      */
-    public static function get(?\MollieSDK\GetParams\Methods $params = null): \MollieSDK\DTOs\MethodList
+    public static function get(?\MollieSDK\Params\Query\Methods\Get $query = null): \MollieSDK\DTOs\MethodList
     {
-        return self::client()->resource(\MollieSDK\Resources\Methods::class)->get($params);
+        return self::client()->resource(\MollieSDK\Resources\Methods::class)->get($query);
     }
 
     /** GET /methods/{methodId} [operationId: getMethod] */

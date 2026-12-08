@@ -21,10 +21,10 @@ final class Methods extends \MollieSDK\Client
     /**
      * List payment methods
      */
-    public function get(?\MollieSDK\GetParams\Methods $params = null): \MollieSDK\DTOs\MethodList
+    public function get(?\MollieSDK\Params\Query\Methods\Get $query = null): \MollieSDK\DTOs\MethodList
     {
         /** @var \MollieSDK\DTOs\MethodList $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -46,7 +46,7 @@ final class Methods extends \MollieSDK\Client
     public function getByMethodId(string $methodId): \MollieSDK\Responses\Methods\ByMethodId\Get
     {
         /** @var \MollieSDK\Responses\Methods\ByMethodId\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_METHOD_ID), path: ['methodId' => $methodId]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_METHOD_ID), path: ['methodId' => $methodId]);
         return $result;
     }
 }

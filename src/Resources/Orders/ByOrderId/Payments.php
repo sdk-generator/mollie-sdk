@@ -20,7 +20,7 @@ final class Payments extends \MollieSDK\Client
         'responseType' => '\\MollieSDK\\Responses\\Orders\\ByOrderId\\Payments\\Post',
         'responseMediaType' => 'application/hal+json',
         'requestBody' => [
-            'type' => '\\MollieSDK\\Requests\\Orders\\ByOrderId\\Payments\\Post',
+            'type' => '\\MollieSDK\\DTOs\\Orders\\ByOrderId\\Payments\\Post',
             'nullable' => false,
             'required' => true,
             'rules' => [],
@@ -30,10 +30,10 @@ final class Payments extends \MollieSDK\Client
     /**
      * Create order payment
      */
-    public function post(string $orderId, \MollieSDK\Requests\Orders\ByOrderId\Payments\Post $payload): \MollieSDK\Responses\Orders\ByOrderId\Payments\Post
+    public function post(string $orderId, \MollieSDK\DTOs\Orders\ByOrderId\Payments\Post $body): \MollieSDK\Responses\Orders\ByOrderId\Payments\Post
     {
         /** @var \MollieSDK\Responses\Orders\ByOrderId\Payments\Post $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload, path: ['orderId' => $orderId]);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['orderId' => $orderId], body: $body);
         return $result;
     }
 }

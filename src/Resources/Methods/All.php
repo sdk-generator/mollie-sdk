@@ -16,18 +16,15 @@ final class All extends \MollieSDK\Client
         ],
         'responseType' => '\\MollieSDK\\DTOs\\MethodList',
         'responseMediaType' => 'application/hal+json',
-        'querySerialization' => [
-            'include' => 'multi',
-        ],
     ];
 
     /**
      * List all payment methods
      */
-    public function get(?\MollieSDK\GetParams\Methods\All $params = null): \MollieSDK\DTOs\MethodList
+    public function get(?\MollieSDK\Params\Query\Methods\All\Get $query = null): \MollieSDK\DTOs\MethodList
     {
         /** @var \MollieSDK\DTOs\MethodList $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 }

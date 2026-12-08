@@ -24,7 +24,7 @@ final class Refunds extends \MollieSDK\Client
     public function get(): \MollieSDK\DTOs\RefundList
     {
         /** @var \MollieSDK\DTOs\RefundList $result */
-        $result = $this->executeOperation(self::operation(self::GET));
+        $result = $this->executeInputs(self::operation(self::GET));
         return $result;
     }
 }

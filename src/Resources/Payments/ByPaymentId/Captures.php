@@ -24,7 +24,7 @@ final class Captures extends \MollieSDK\Client
     public function get(string $paymentId): \MollieSDK\Responses\Payments\ByPaymentId\Captures\Get
     {
         /** @var \MollieSDK\Responses\Payments\ByPaymentId\Captures\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['paymentId' => $paymentId]);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['paymentId' => $paymentId]);
         return $result;
     }
 
@@ -42,7 +42,7 @@ final class Captures extends \MollieSDK\Client
         'responseType' => '\\MollieSDK\\Responses\\Payments\\ByPaymentId\\Captures\\Post',
         'responseMediaType' => 'application/hal+json',
         'requestBody' => [
-            'type' => '\\MollieSDK\\Requests\\Payments\\ByPaymentId\\Captures\\Post',
+            'type' => '\\MollieSDK\\DTOs\\Payments\\ByPaymentId\\Captures\\Post',
             'nullable' => false,
             'required' => true,
             'rules' => [],
@@ -52,10 +52,10 @@ final class Captures extends \MollieSDK\Client
     /**
      * Create capture
      */
-    public function post(string $paymentId, \MollieSDK\Requests\Payments\ByPaymentId\Captures\Post $payload): \MollieSDK\Responses\Payments\ByPaymentId\Captures\Post
+    public function post(string $paymentId, \MollieSDK\DTOs\Payments\ByPaymentId\Captures\Post $body): \MollieSDK\Responses\Payments\ByPaymentId\Captures\Post
     {
         /** @var \MollieSDK\Responses\Payments\ByPaymentId\Captures\Post $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload, path: ['paymentId' => $paymentId]);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['paymentId' => $paymentId], body: $body);
         return $result;
     }
 
@@ -77,7 +77,7 @@ final class Captures extends \MollieSDK\Client
     public function getById(\MollieSDK\PathParams\Payments\ByPaymentId\Captures\ById $identifier): \MollieSDK\DTOs\Capture
     {
         /** @var \MollieSDK\DTOs\Capture $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: $identifier);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: $identifier);
         return $result;
     }
 }

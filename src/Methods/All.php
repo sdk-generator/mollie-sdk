@@ -10,8 +10,8 @@ final class All extends \MollieSDK\MollieAPISDK
     /**
      * List all payment methods
      */
-    public static function get(?\MollieSDK\GetParams\Methods\All $params = null): \MollieSDK\DTOs\MethodList
+    public static function get(?\MollieSDK\Params\Query\Methods\All\Get $query = null): \MollieSDK\DTOs\MethodList
     {
-        return self::client()->resource(\MollieSDK\Resources\Methods\All::class)->get($params);
+        return self::client()->resource(\MollieSDK\Resources\Methods\All::class)->get($query);
     }
 }

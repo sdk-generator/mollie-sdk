@@ -19,9 +19,9 @@ final class Customers extends \MollieSDK\MollieAPISDK
     /**
      * Create customer
      */
-    public static function post(\MollieSDK\Requests\Customers\Post $payload): \MollieSDK\DTOs\Customer
+    public static function post(\MollieSDK\DTOs\Customers\Post $body): \MollieSDK\DTOs\Customer
     {
-        return self::client()->resource(\MollieSDK\Resources\Customers::class)->post($payload);
+        return self::client()->resource(\MollieSDK\Resources\Customers::class)->post($body);
     }
 
     /** DELETE /customers/{customerId} [operationId: deleteCustomer] */
@@ -46,8 +46,8 @@ final class Customers extends \MollieSDK\MollieAPISDK
     /**
      * Update customer
      */
-    public static function patchByCustomerId(string $customerId, \MollieSDK\Requests\Customers\ByCustomerId\Patch $payload): \MollieSDK\DTOs\Customer
+    public static function patchByCustomerId(string $customerId, \MollieSDK\DTOs\Customers\ByCustomerId\Patch $body): \MollieSDK\DTOs\Customer
     {
-        return self::client()->resource(\MollieSDK\Resources\Customers::class)->patchByCustomerId($customerId, $payload);
+        return self::client()->resource(\MollieSDK\Resources\Customers::class)->patchByCustomerId($customerId, $body);
     }
 }

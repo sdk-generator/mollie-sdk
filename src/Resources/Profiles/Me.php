@@ -24,7 +24,7 @@ final class Me extends \MollieSDK\Client
     public function get(): \MollieSDK\Responses\Profiles\Me\Get
     {
         /** @var \MollieSDK\Responses\Profiles\Me\Get $result */
-        $result = $this->executeOperation(self::operation(self::GET));
+        $result = $this->executeInputs(self::operation(self::GET));
         return $result;
     }
 }

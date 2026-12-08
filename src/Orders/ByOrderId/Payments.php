@@ -10,8 +10,8 @@ final class Payments extends \MollieSDK\MollieAPISDK
     /**
      * Create order payment
      */
-    public static function post(string $orderId, \MollieSDK\Requests\Orders\ByOrderId\Payments\Post $payload): \MollieSDK\Responses\Orders\ByOrderId\Payments\Post
+    public static function post(string $orderId, \MollieSDK\DTOs\Orders\ByOrderId\Payments\Post $body): \MollieSDK\Responses\Orders\ByOrderId\Payments\Post
     {
-        return self::client()->resource(\MollieSDK\Resources\Orders\ByOrderId\Payments::class)->post($orderId, $payload);
+        return self::client()->resource(\MollieSDK\Resources\Orders\ByOrderId\Payments::class)->post($orderId, $body);
     }
 }

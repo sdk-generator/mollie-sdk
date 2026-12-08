@@ -42,7 +42,7 @@ final class Payments extends \MollieSDK\Client
     public function get(): \MollieSDK\DTOs\PaymentList
     {
         /** @var \MollieSDK\DTOs\PaymentList $result */
-        $result = $this->executeOperation(self::operation(self::GET));
+        $result = $this->executeInputs(self::operation(self::GET));
         return $result;
     }
 
@@ -60,7 +60,7 @@ final class Payments extends \MollieSDK\Client
         'responseType' => '\\MollieSDK\\Responses\\Payments\\Post',
         'responseMediaType' => 'application/hal+json',
         'requestBody' => [
-            'type' => '\\MollieSDK\\Requests\\Payments\\Post',
+            'type' => '\\MollieSDK\\DTOs\\Payments\\Post',
             'nullable' => false,
             'required' => true,
             'rules' => [],
@@ -70,10 +70,10 @@ final class Payments extends \MollieSDK\Client
     /**
      * Create payment
      */
-    public function post(\MollieSDK\Requests\Payments\Post $payload): \MollieSDK\Responses\Payments\Post
+    public function post(\MollieSDK\DTOs\Payments\Post $body): \MollieSDK\Responses\Payments\Post
     {
         /** @var \MollieSDK\Responses\Payments\Post $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -92,7 +92,7 @@ final class Payments extends \MollieSDK\Client
      */
     public function deleteByPaymentId(string $paymentId): void
     {
-        $this->executeArguments(self::operation(self::DELETE_BY_PAYMENT_ID), path: ['paymentId' => $paymentId]);
+        $this->executeInputs(self::operation(self::DELETE_BY_PAYMENT_ID), path: ['paymentId' => $paymentId]);
         return;
     }
 
@@ -114,7 +114,7 @@ final class Payments extends \MollieSDK\Client
     public function getByPaymentId(string $paymentId): \MollieSDK\Responses\Payments\ByPaymentId\Get
     {
         /** @var \MollieSDK\Responses\Payments\ByPaymentId\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_PAYMENT_ID), path: ['paymentId' => $paymentId]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_PAYMENT_ID), path: ['paymentId' => $paymentId]);
         return $result;
     }
 
@@ -129,7 +129,7 @@ final class Payments extends \MollieSDK\Client
         'responseType' => '\\MollieSDK\\Responses\\Payments\\ByPaymentId\\Patch',
         'responseMediaType' => 'application/hal+json',
         'requestBody' => [
-            'type' => '\\MollieSDK\\Requests\\Payments\\ByPaymentId\\Patch',
+            'type' => '\\MollieSDK\\DTOs\\Payments\\ByPaymentId\\Patch',
             'nullable' => false,
             'required' => true,
             'rules' => [],
@@ -139,10 +139,10 @@ final class Payments extends \MollieSDK\Client
     /**
      * Update payment
      */
-    public function patchByPaymentId(string $paymentId, \MollieSDK\Requests\Payments\ByPaymentId\Patch $payload): \MollieSDK\Responses\Payments\ByPaymentId\Patch
+    public function patchByPaymentId(string $paymentId, \MollieSDK\DTOs\Payments\ByPaymentId\Patch $body): \MollieSDK\Responses\Payments\ByPaymentId\Patch
     {
         /** @var \MollieSDK\Responses\Payments\ByPaymentId\Patch $result */
-        $result = $this->executeBody(self::operation(self::PATCH_BY_PAYMENT_ID), $payload, path: ['paymentId' => $paymentId]);
+        $result = $this->executeInputs(self::operation(self::PATCH_BY_PAYMENT_ID), path: ['paymentId' => $paymentId], body: $body);
         return $result;
     }
 }

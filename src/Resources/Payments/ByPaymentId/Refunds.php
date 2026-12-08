@@ -24,7 +24,7 @@ final class Refunds extends \MollieSDK\Client
     public function get(string $paymentId): \MollieSDK\DTOs\RefundList
     {
         /** @var \MollieSDK\DTOs\RefundList $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['paymentId' => $paymentId]);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['paymentId' => $paymentId]);
         return $result;
     }
 
@@ -42,7 +42,7 @@ final class Refunds extends \MollieSDK\Client
         'responseType' => '\\MollieSDK\\DTOs\\Refund',
         'responseMediaType' => 'application/hal+json',
         'requestBody' => [
-            'type' => '\\MollieSDK\\Requests\\Payments\\ByPaymentId\\Refunds\\Post',
+            'type' => '\\MollieSDK\\DTOs\\Payments\\ByPaymentId\\Refunds\\Post',
             'nullable' => false,
             'required' => true,
             'rules' => [],
@@ -52,10 +52,10 @@ final class Refunds extends \MollieSDK\Client
     /**
      * Create payment refund
      */
-    public function post(string $paymentId, \MollieSDK\Requests\Payments\ByPaymentId\Refunds\Post $payload): \MollieSDK\DTOs\Refund
+    public function post(string $paymentId, \MollieSDK\DTOs\Payments\ByPaymentId\Refunds\Post $body): \MollieSDK\DTOs\Refund
     {
         /** @var \MollieSDK\DTOs\Refund $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload, path: ['paymentId' => $paymentId]);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['paymentId' => $paymentId], body: $body);
         return $result;
     }
 
@@ -77,7 +77,7 @@ final class Refunds extends \MollieSDK\Client
      */
     public function deleteByRefundId(\MollieSDK\PathParams\Payments\ByPaymentId\Refunds\ByRefundId $identifier): void
     {
-        $this->executeArguments(self::operation(self::DELETE_BY_REFUND_ID), path: $identifier);
+        $this->executeInputs(self::operation(self::DELETE_BY_REFUND_ID), path: $identifier);
         return;
     }
 
@@ -99,7 +99,7 @@ final class Refunds extends \MollieSDK\Client
     public function getByRefundId(\MollieSDK\PathParams\Payments\ByPaymentId\Refunds\ByRefundId $identifier): \MollieSDK\DTOs\Refund
     {
         /** @var \MollieSDK\DTOs\Refund $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_REFUND_ID), path: $identifier);
+        $result = $this->executeInputs(self::operation(self::GET_BY_REFUND_ID), path: $identifier);
         return $result;
     }
 }

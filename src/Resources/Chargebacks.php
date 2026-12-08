@@ -24,7 +24,7 @@ final class Chargebacks extends \MollieSDK\Client
     public function get(): \MollieSDK\DTOs\ChargebackList
     {
         /** @var \MollieSDK\DTOs\ChargebackList $result */
-        $result = $this->executeOperation(self::operation(self::GET));
+        $result = $this->executeInputs(self::operation(self::GET));
         return $result;
     }
 }

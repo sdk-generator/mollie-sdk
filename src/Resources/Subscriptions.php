@@ -24,7 +24,7 @@ final class Subscriptions extends \MollieSDK\Client
     public function get(): \MollieSDK\DTOs\SubscriptionList
     {
         /** @var \MollieSDK\DTOs\SubscriptionList $result */
-        $result = $this->executeOperation(self::operation(self::GET));
+        $result = $this->executeInputs(self::operation(self::GET));
         return $result;
     }
 }

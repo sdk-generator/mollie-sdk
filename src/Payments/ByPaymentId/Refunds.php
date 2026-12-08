@@ -19,9 +19,9 @@ final class Refunds extends \MollieSDK\MollieAPISDK
     /**
      * Create payment refund
      */
-    public static function post(string $paymentId, \MollieSDK\Requests\Payments\ByPaymentId\Refunds\Post $payload): \MollieSDK\DTOs\Refund
+    public static function post(string $paymentId, \MollieSDK\DTOs\Payments\ByPaymentId\Refunds\Post $body): \MollieSDK\DTOs\Refund
     {
-        return self::client()->resource(\MollieSDK\Resources\Payments\ByPaymentId\Refunds::class)->post($paymentId, $payload);
+        return self::client()->resource(\MollieSDK\Resources\Payments\ByPaymentId\Refunds::class)->post($paymentId, $body);
     }
 
     /** DELETE /payments/{paymentId}/refunds/{refundId} [operationId: cancelPaymentRefund] */

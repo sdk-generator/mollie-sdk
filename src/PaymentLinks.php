@@ -19,9 +19,9 @@ final class PaymentLinks extends \MollieSDK\MollieAPISDK
     /**
      * Create payment link
      */
-    public static function post(\MollieSDK\Requests\PaymentLinks\Post $payload): \MollieSDK\DTOs\Payment\Link
+    public static function post(\MollieSDK\DTOs\PaymentLinks\Post $body): \MollieSDK\DTOs\Payment\Link
     {
-        return self::client()->resource(\MollieSDK\Resources\PaymentLinks::class)->post($payload);
+        return self::client()->resource(\MollieSDK\Resources\PaymentLinks::class)->post($body);
     }
 
     /** GET /payment-links/{id} [operationId: getPaymentLink] */

@@ -24,7 +24,7 @@ final class Payments extends \MollieSDK\Client
     public function get(\MollieSDK\PathParams\Customers\ByCustomerId\Subscriptions\BySubscriptionId\Payments $identifier): \MollieSDK\DTOs\PaymentList
     {
         /** @var \MollieSDK\DTOs\PaymentList $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: $identifier);
+        $result = $this->executeInputs(self::operation(self::GET), path: $identifier);
         return $result;
     }
 }

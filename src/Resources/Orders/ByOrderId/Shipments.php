@@ -24,7 +24,7 @@ final class Shipments extends \MollieSDK\Client
     public function get(string $orderId): \MollieSDK\Responses\Orders\ByOrderId\Shipments\Get
     {
         /** @var \MollieSDK\Responses\Orders\ByOrderId\Shipments\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['orderId' => $orderId]);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['orderId' => $orderId]);
         return $result;
     }
 
@@ -42,7 +42,7 @@ final class Shipments extends \MollieSDK\Client
         'responseType' => '\\MollieSDK\\DTOs\\Shipment',
         'responseMediaType' => 'application/hal+json',
         'requestBody' => [
-            'type' => '\\MollieSDK\\Requests\\Orders\\ByOrderId\\Shipments\\Post',
+            'type' => '\\MollieSDK\\DTOs\\Orders\\ByOrderId\\Shipments\\Post',
             'nullable' => false,
             'required' => true,
             'rules' => [],
@@ -52,10 +52,10 @@ final class Shipments extends \MollieSDK\Client
     /**
      * Create shipment
      */
-    public function post(string $orderId, \MollieSDK\Requests\Orders\ByOrderId\Shipments\Post $payload): \MollieSDK\DTOs\Shipment
+    public function post(string $orderId, \MollieSDK\DTOs\Orders\ByOrderId\Shipments\Post $body): \MollieSDK\DTOs\Shipment
     {
         /** @var \MollieSDK\DTOs\Shipment $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload, path: ['orderId' => $orderId]);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['orderId' => $orderId], body: $body);
         return $result;
     }
 
@@ -77,7 +77,7 @@ final class Shipments extends \MollieSDK\Client
     public function getById(\MollieSDK\PathParams\Orders\ByOrderId\Shipments\ById $identifier): \MollieSDK\DTOs\Shipment2
     {
         /** @var \MollieSDK\DTOs\Shipment2 $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: $identifier);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: $identifier);
         return $result;
     }
 
@@ -92,7 +92,7 @@ final class Shipments extends \MollieSDK\Client
         'responseType' => '\\MollieSDK\\DTOs\\Shipment',
         'responseMediaType' => 'application/hal+json',
         'requestBody' => [
-            'type' => '\\MollieSDK\\Requests\\Orders\\ByOrderId\\Shipments\\ById\\Patch',
+            'type' => '\\MollieSDK\\DTOs\\Orders\\ByOrderId\\Shipments\\ById\\Patch',
             'nullable' => false,
             'required' => true,
             'rules' => [],
@@ -102,10 +102,10 @@ final class Shipments extends \MollieSDK\Client
     /**
      * Update shipment
      */
-    public function patchById(\MollieSDK\PathParams\Orders\ByOrderId\Shipments\ById $identifier, \MollieSDK\Requests\Orders\ByOrderId\Shipments\ById\Patch $payload): \MollieSDK\DTOs\Shipment
+    public function patchById(\MollieSDK\PathParams\Orders\ByOrderId\Shipments\ById $identifier, \MollieSDK\DTOs\Orders\ByOrderId\Shipments\ById\Patch $body): \MollieSDK\DTOs\Shipment
     {
         /** @var \MollieSDK\DTOs\Shipment $result */
-        $result = $this->executeBody(self::operation(self::PATCH_BY_ID), $payload, path: $identifier);
+        $result = $this->executeInputs(self::operation(self::PATCH_BY_ID), path: $identifier, body: $body);
         return $result;
     }
 }

@@ -10,8 +10,8 @@ final class Refunds extends \MollieSDK\MollieAPISDK
     /**
      * Create order refund
      */
-    public static function post(string $orderId, \MollieSDK\Requests\Orders\ByOrderId\Refunds\Post $payload): \MollieSDK\Responses\Orders\ByOrderId\Refunds\Post
+    public static function post(string $orderId, \MollieSDK\DTOs\Orders\ByOrderId\Refunds\Post $body): \MollieSDK\Responses\Orders\ByOrderId\Refunds\Post
     {
-        return self::client()->resource(\MollieSDK\Resources\Orders\ByOrderId\Refunds::class)->post($orderId, $payload);
+        return self::client()->resource(\MollieSDK\Resources\Orders\ByOrderId\Refunds::class)->post($orderId, $body);
     }
 }

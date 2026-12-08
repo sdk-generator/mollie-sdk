@@ -10,8 +10,8 @@ final class Sessions extends \MollieSDK\MollieAPISDK
     /**
      * Request Apple Pay Payment Session
      */
-    public static function post(\MollieSDK\Requests\Wallets\Applepay\Sessions\Post $payload): void
+    public static function post(\MollieSDK\DTOs\Wallets\Applepay\Sessions\Post $body): void
     {
-        self::client()->resource(\MollieSDK\Resources\Wallets\Applepay\Sessions::class)->post($payload);
+        self::client()->resource(\MollieSDK\Resources\Wallets\Applepay\Sessions::class)->post($body);
     }
 }
