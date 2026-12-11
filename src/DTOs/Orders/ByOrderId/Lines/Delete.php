@@ -6,5 +6,5 @@ namespace MollieSDK\DTOs\Orders\ByOrderId\Lines;
 
 final class Delete extends \SDKGenerator\Runtime\DTO
 {
-    public \MollieSDK\Collections\Orders\ByOrderId\Lines\Delete\LinesLinesCollection $lines;
+    public \MollieSDK\Collections\Orders\ByOrderId\Lines\Delete\LinesLinesArray $lines;
 }

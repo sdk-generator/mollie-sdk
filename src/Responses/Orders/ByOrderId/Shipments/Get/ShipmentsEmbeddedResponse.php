@@ -6,12 +6,12 @@ namespace MollieSDK\Responses\Orders\ByOrderId\Shipments\Get;
 
 final class ShipmentsEmbeddedResponse extends \SDKGenerator\Runtime\DTO
 {
-    public \MollieSDK\Collections\Orders\ByOrderId\Shipments\Get\Embedded\EmbeddedShipmentsCollection $shipments;
+    public \MollieSDK\Collections\Shipment2Array $shipments;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'shipments' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->shipments = new \MollieSDK\Collections\Orders\ByOrderId\Shipments\Get\Embedded\EmbeddedShipmentsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \MollieSDK\DTOs\Shipment2::class)) : parent::assignMember($name, $value),
+            'shipments' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->shipments = new \MollieSDK\Collections\Shipment2Array(\SDKGenerator\Runtime\Hydrator::models($value, \MollieSDK\DTOs\Shipment2::class)) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -6,7 +6,7 @@ namespace MollieSDK\DTOs\Orders\ByOrderId\Shipments;
 
 final class Post extends \SDKGenerator\Runtime\DTO
 {
-    public \MollieSDK\Collections\Orders\ByOrderId\Shipments\Post\ShipmentsLinesCollection $lines;
+    public \MollieSDK\Collections\Orders\ByOrderId\Shipments\Post\ShipmentsLinesArray $lines;
     public \MollieSDK\DTOs\Tracking $tracking;
 
     protected function assignMember(string $name, mixed $value): void

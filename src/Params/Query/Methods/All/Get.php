@@ -6,32 +6,12 @@ namespace MollieSDK\Params\Query\Methods\All;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'amount[currency]' => 'amountCurrency',
-            'amount[value]' => 'amountValue',
-            'include' => 'include_',
-            'locale' => 'locale',
-        ],
-    ];
-
     protected const array SERIALIZATION = [
         'include' => 'multi',
     ];
 
-    protected const array PROPERTY_MAP = [
-        'amount[currency]' => 'amountCurrency',
-        'amount[value]' => 'amountValue',
-        'include' => 'include_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'amountCurrency' => 'amount[currency]',
-        'amountValue' => 'amount[value]',
-        'include_' => 'include',
-    ];
-
     protected const array VALIDATION = [
-        'include_' => [
+        'include' => [
             'items' => [
                 'type' => 'string',
                 'rules' => [],
@@ -39,16 +19,18 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
         ],
     ];
 
+    #[\SDKGenerator\Runtime\Wire('amount[currency]')]
     public ?string $amountCurrency;
+    #[\SDKGenerator\Runtime\Wire('amount[value]')]
     public ?string $amountValue;
     /** @var list<string>|null */
-    public ?array $include_;
+    public ?array $include;
     public ?string $locale;
 
     /**
-     * @param list<string>|null|\SDKGenerator\Runtime\Omitted $include_
+     * @param list<string>|null|\SDKGenerator\Runtime\Omitted $include
      */
-    public function __construct(string|null|\SDKGenerator\Runtime\Omitted $amountCurrency = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $amountValue = \SDKGenerator\Runtime\Omitted::Value, array|null|\SDKGenerator\Runtime\Omitted $include_ = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $locale = \SDKGenerator\Runtime\Omitted::Value)
+    public function __construct(string|null|\SDKGenerator\Runtime\Omitted $amountCurrency = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $amountValue = \SDKGenerator\Runtime\Omitted::Value, array|null|\SDKGenerator\Runtime\Omitted $include = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $locale = \SDKGenerator\Runtime\Omitted::Value)
     {
         if ($amountCurrency !== \SDKGenerator\Runtime\Omitted::Value) {
             $this->amountCurrency = $amountCurrency;
@@ -56,8 +38,8 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
         if ($amountValue !== \SDKGenerator\Runtime\Omitted::Value) {
             $this->amountValue = $amountValue;
         }
-        if ($include_ !== \SDKGenerator\Runtime\Omitted::Value) {
-            $this->include_ = $include_;
+        if ($include !== \SDKGenerator\Runtime\Omitted::Value) {
+            $this->include = $include;
         }
         if ($locale !== \SDKGenerator\Runtime\Omitted::Value) {
             $this->locale = $locale;

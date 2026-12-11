@@ -7,7 +7,7 @@ namespace MollieSDK\DTOs\Orders\ByOrderId\Refunds;
 final class Post extends \SDKGenerator\Runtime\DTO
 {
     public string $description;
-    public \MollieSDK\Collections\Orders\ByOrderId\Refunds\Post\RefundsLinesCollection $lines;
+    public \MollieSDK\Collections\Orders\ByOrderId\Refunds\Post\RefundsLinesArray $lines;
     public \MollieSDK\DTOs\Metadata $metadata;
 
     protected function assignMember(string $name, mixed $value): void

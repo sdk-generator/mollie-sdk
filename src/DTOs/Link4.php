@@ -6,19 +6,12 @@ namespace MollieSDK\DTOs;
 
 final class Link4 extends \SDKGenerator\Runtime\DTO
 {
-    protected const array PROPERTY_MAP = [
-        'self' => 'self_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'self_' => 'self',
-    ];
-
-    public \MollieSDK\DTOs\SelfDTO $self_;
+    public \MollieSDK\DTOs\SelfDTO $self;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'self' => $value instanceof \stdClass ? $this->self_ = new \MollieSDK\DTOs\SelfDTO($value) : parent::assignMember($name, $value),
+            'self' => $value instanceof \stdClass ? $this->self = new \MollieSDK\DTOs\SelfDTO($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }
