@@ -17,13 +17,13 @@ Payments, refunds, captures, chargebacks, customers, mandates, subscriptions, or
 - **HAL lists typed one by one.** Every list answer is `{count, _embedded, _links}`; each is its own model (`PaymentList`, `RefundList`, `MethodList`...), with the items typed inside.
 - **Use a test key first.** A `test_` API key works against the same endpoints without moving money.
 - **Generated from Mollie's Postman collection, never edited by hand.** `src/` is produced by [sdk-generator](https://github.com/sdk-generator/sdk-generator) from the Postman collection (API key authentication) described in [contract/SOURCE.md](contract/SOURCE.md), on top of the shared [sdk-runtime](https://github.com/sdk-generator/sdk-runtime): when the source changes you regenerate, you do not patch.
-- **Typed end to end.** 61 operations and 164 typed request, answer and model classes. A request is a model whose fields are checked where you assign them (PHP 8.4 property hooks); an answer is a model; a list is a typed collection. PHPStan at the maximum level reports no error on the whole SDK.
+- **Typed end to end.** 61 operations with typed inputs and responses. A request is a model whose fields are checked where you assign them (PHP 8.4 property hooks); an answer is a model; a list is a typed collection. PHPStan at the maximum level reports no error on the whole SDK.
 - **One way to fail.** An HTTP answer the contract does not declare as success is an `ApiException` that keeps the raw response and, when the API documents it, the decoded error as a model. Network failures keep their own type.
 - **Production controls included.** PSR-18 HTTP client (Guzzle by default), timeouts (30 s / 10 s by default), retries with `Retry-After`, redirect policy, middleware and per-environment servers, all in one `Configuration` object.
 
 ## Install
 
-PHP 8.4 or later.
+PHP 8.4 or later. The package uses sdk-runtime 3.x.
 
 ```bash
 composer require sdk-generator/mollie-sdk

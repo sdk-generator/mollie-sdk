@@ -6,5 +6,5 @@ namespace MollieSDK\DTOs;
 
 final class Embedded extends \SDKGenerator\Runtime\DTO
 {
-    public \MollieSDK\Collections\Embedded\PaymentsCollection $payments;
+    public \MollieSDK\Collections\Embedded\PaymentsArray $payments;
 }

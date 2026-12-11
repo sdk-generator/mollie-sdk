@@ -19,7 +19,7 @@ final class EmbeddedOrdersResponse extends \SDKGenerator\Runtime\DTO
     public string $expiresAt;
     public string $id;
     public bool $isCancelable;
-    public \MollieSDK\Collections\Orders\Get\Embedded\OrdersItem\OrdersItemLinesCollection $lines;
+    public \MollieSDK\Collections\Responses\Orders\Get\Embedded\OrdersItem\OrdersItemLinesResponseArray $lines;
     public string $locale;
     public mixed $metadata;
     public ?string $method;

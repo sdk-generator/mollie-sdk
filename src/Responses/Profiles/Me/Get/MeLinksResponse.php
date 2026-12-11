@@ -6,13 +6,6 @@ namespace MollieSDK\Responses\Profiles\Me\Get;
 
 final class MeLinksResponse extends \SDKGenerator\Runtime\DTO
 {
-    protected const array PROPERTY_MAP = [
-        'self' => 'self_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'self_' => 'self',
-    ];
-
     public \MollieSDK\DTOs\SelfDTO $chargebacks;
     public \MollieSDK\DTOs\SelfDTO $checkoutPreviewUrl;
     public \MollieSDK\DTOs\SelfDTO $dashboard;
@@ -20,7 +13,7 @@ final class MeLinksResponse extends \SDKGenerator\Runtime\DTO
     public \MollieSDK\DTOs\SelfDTO $methods;
     public \MollieSDK\DTOs\SelfDTO $payments;
     public \MollieSDK\DTOs\SelfDTO $refunds;
-    public \MollieSDK\DTOs\SelfDTO $self_;
+    public \MollieSDK\DTOs\SelfDTO $self;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -32,7 +25,7 @@ final class MeLinksResponse extends \SDKGenerator\Runtime\DTO
             'methods' => $value instanceof \stdClass ? $this->methods = new \MollieSDK\DTOs\SelfDTO($value) : parent::assignMember($name, $value),
             'payments' => $value instanceof \stdClass ? $this->payments = new \MollieSDK\DTOs\SelfDTO($value) : parent::assignMember($name, $value),
             'refunds' => $value instanceof \stdClass ? $this->refunds = new \MollieSDK\DTOs\SelfDTO($value) : parent::assignMember($name, $value),
-            'self' => $value instanceof \stdClass ? $this->self_ = new \MollieSDK\DTOs\SelfDTO($value) : parent::assignMember($name, $value),
+            'self' => $value instanceof \stdClass ? $this->self = new \MollieSDK\DTOs\SelfDTO($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

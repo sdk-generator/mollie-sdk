@@ -9,7 +9,7 @@ final class Post extends \SDKGenerator\Runtime\DTO
     public \MollieSDK\DTOs\Amount $amount;
     public \MollieSDK\DTOs\Billing\Address2 $billingAddress;
     public string $consumerDateOfBirth;
-    public \MollieSDK\Collections\Orders\Post\OrdersLinesCollection $lines;
+    public \MollieSDK\Collections\Orders\Post\OrdersLinesArray $lines;
     public string $locale;
     public \MollieSDK\DTOs\Metadata $metadata;
     public string $method;

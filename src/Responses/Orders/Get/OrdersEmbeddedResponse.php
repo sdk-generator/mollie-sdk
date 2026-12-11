@@ -6,5 +6,5 @@ namespace MollieSDK\Responses\Orders\Get;
 
 final class OrdersEmbeddedResponse extends \SDKGenerator\Runtime\DTO
 {
-    public \MollieSDK\Collections\Orders\Get\Embedded\EmbeddedOrdersCollection $orders;
+    public \MollieSDK\Collections\Responses\Orders\Get\Embedded\EmbeddedOrdersResponseArray $orders;
 }

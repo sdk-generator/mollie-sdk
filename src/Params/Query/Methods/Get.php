@@ -6,26 +6,9 @@ namespace MollieSDK\Params\Query\Methods;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'amount[currency]' => 'amountCurrency',
-            'amount[value]' => 'amountValue',
-            'billingCountry' => 'billingCountry',
-            'locale' => 'locale',
-            'resource' => 'resource',
-        ],
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'amount[currency]' => 'amountCurrency',
-        'amount[value]' => 'amountValue',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'amountCurrency' => 'amount[currency]',
-        'amountValue' => 'amount[value]',
-    ];
-
+    #[\SDKGenerator\Runtime\Wire('amount[currency]')]
     public ?string $amountCurrency;
+    #[\SDKGenerator\Runtime\Wire('amount[value]')]
     public ?string $amountValue;
     public ?string $billingCountry;
     public ?string $locale;

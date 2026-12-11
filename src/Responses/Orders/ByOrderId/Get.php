@@ -15,7 +15,7 @@ final class Get extends \SDKGenerator\Runtime\DTO
     public string $createdAt;
     public string $id;
     public bool $isCancelable;
-    public \MollieSDK\Collections\Order\LinesCollection $lines;
+    public \MollieSDK\Collections\LineArray $lines;
     public string $locale;
     public \MollieSDK\DTOs\Metadata $metadata;
     public string $method;
@@ -42,7 +42,7 @@ final class Get extends \SDKGenerator\Runtime\DTO
             'createdAt' => is_string($value) ? $this->createdAt = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'isCancelable' => is_bool($value) ? $this->isCancelable = $value : parent::assignMember($name, $value),
-            'lines' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->lines = new \MollieSDK\Collections\Order\LinesCollection(\SDKGenerator\Runtime\Hydrator::models($value, \MollieSDK\DTOs\Line::class)) : parent::assignMember($name, $value),
+            'lines' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->lines = new \MollieSDK\Collections\LineArray(\SDKGenerator\Runtime\Hydrator::models($value, \MollieSDK\DTOs\Line::class)) : parent::assignMember($name, $value),
             'locale' => is_string($value) ? $this->locale = $value : parent::assignMember($name, $value),
             'metadata' => $value instanceof \stdClass ? $this->metadata = new \MollieSDK\DTOs\Metadata($value) : parent::assignMember($name, $value),
             'method' => is_string($value) ? $this->method = $value : parent::assignMember($name, $value),

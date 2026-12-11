@@ -6,5 +6,5 @@ namespace MollieSDK\Responses\Terminals\Get;
 
 final class TerminalsEmbeddedResponse extends \SDKGenerator\Runtime\DTO
 {
-    public \MollieSDK\Collections\Terminals\Get\Embedded\EmbeddedTerminalsCollection $terminals;
+    public \MollieSDK\Collections\Responses\Terminals\Get\Embedded\EmbeddedTerminalsResponseArray $terminals;
 }

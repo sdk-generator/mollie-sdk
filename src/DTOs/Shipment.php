@@ -9,7 +9,7 @@ final class Shipment extends \SDKGenerator\Runtime\DTO
     public \MollieSDK\DTOs\Link13 $_links;
     public string $createdAt;
     public string $id;
-    public \MollieSDK\Collections\Shipment\LinesCollection $lines;
+    public \MollieSDK\Collections\Shipment\LinesArray $lines;
     public string $orderId;
     public string $resource;
     public \MollieSDK\DTOs\Tracking $tracking;

@@ -4,21 +4,20 @@ declare(strict_types=1);
 
 namespace MollieSDK\PathParams\Payments\ByPaymentId\Captures;
 
-final class ById extends \SDKGenerator\Runtime\DTO
+final class ById extends \SDKGenerator\Runtime\PathParams
 {
     public const array REQUIRED_FIELDS = [
         'id',
         'paymentId',
     ];
-    public const array OPERATION_FIELDS = [
-        'path' => [
-            'id' => 'id',
-            'paymentId' => 'paymentId',
-        ],
-        'query' => [],
-        'header' => [],
-    ];
 
     public string $id;
     public string $paymentId;
+
+    public function __construct(string $id, string $paymentId)
+    {
+        $this->id = $id;
+        $this->paymentId = $paymentId;
+        $this->validateLevel('request');
+    }
 }
