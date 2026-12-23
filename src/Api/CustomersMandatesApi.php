@@ -1,0 +1,90 @@
+<?php
+declare(strict_types=1);
+
+namespace MollieSDK\Api;
+
+use \UnexpectedValueException;
+use \MollieSDK\MollieSDK;
+use \MollieSDK\DTO\{CreateMandateBody, ListMandatesResponse200, Mandate};
+use \MollieSDK\Path\CustomerIdIdPath;
+use \SDKClient\Methods;
+use \SDKRuntime\Connector;
+use \SDKRuntime\Request\UriParams;
+
+final class CustomersMandatesApi extends MollieSDK
+{
+    public static function getByCustomerId(
+        string $customerId,
+        ?Connector $connector = null,
+    ): ListMandatesResponse200 {
+        return self::call(
+            method: Methods::GET,
+            uri: '/customers/{customerId}/mandates',
+            path: new UriParams(['customerId' => $customerId]),
+            requirements: [
+                [
+                    'bearerAuth' => [],
+                ],
+            ],
+            responses: [200 => ListMandatesResponse200::class],
+            connector: self::connection($connector),
+        ) ?? throw new UnexpectedValueException('Missing response body.');
+    }
+
+    public static function postByCustomerId(
+        string $customerId,
+        CreateMandateBody $body,
+        ?Connector $connector = null,
+    ): Mandate {
+        return self::call(
+            method: Methods::POST,
+            uri: '/customers/{customerId}/mandates',
+            path: new UriParams(['customerId' => $customerId]),
+            body: $body,
+            contentType: 'application/json',
+            requirements: [
+                [
+                    'bearerAuth' => [],
+                ],
+            ],
+            responses: [201 => Mandate::class],
+            connector: self::connection($connector),
+        ) ?? throw new UnexpectedValueException('Missing response body.');
+    }
+
+    public static function deleteByCustomerIdAndId(
+        CustomerIdIdPath $path,
+        ?Connector $connector = null,
+    ): void {
+        self::call(
+            method: Methods::DELETE,
+            uri: '/customers/{customerId}/mandates/{id}',
+            path: $path,
+            requirements: [
+                [
+                    'bearerAuth' => [],
+                ],
+            ],
+            responses: [204 => null],
+            connector: self::connection($connector),
+        );
+    }
+
+    public static function getByCustomerIdAndId(
+        CustomerIdIdPath $path,
+        ?Connector $connector = null,
+    ): Mandate {
+        return self::call(
+            method: Methods::GET,
+            uri: '/customers/{customerId}/mandates/{id}',
+            path: $path,
+            requirements: [
+                [
+                    'bearerAuth' => [],
+                ],
+            ],
+            responses: [200 => Mandate::class],
+            connector: self::connection($connector),
+        ) ?? throw new UnexpectedValueException('Missing response body.');
+    }
+}
