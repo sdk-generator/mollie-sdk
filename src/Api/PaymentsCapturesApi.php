@@ -5,7 +5,10 @@ namespace MollieSDK\Api;
 
 use \UnexpectedValueException;
 use \MollieSDK\MollieSDK;
-use \MollieSDK\DTO\{Capture, CreateCaptureBody, CreateCaptureResponse201, ListCapturesResponse200};
+use \MollieSDK\DTOs\Capture;
+use \MollieSDK\DTOs\Payments\ByPaymentId\Captures\Post;
+use \MollieSDK\DTOs\Payments\ByPaymentId\Captures\Get\Response200;
+use \MollieSDK\DTOs\Payments\ByPaymentId\Captures\Post\Response201;
 use \MollieSDK\Path\IdPaymentIdPath;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
@@ -16,7 +19,7 @@ final class PaymentsCapturesApi extends MollieSDK
     public static function getByPaymentId(
         string $paymentId,
         ?Connector $connector = null,
-    ): ListCapturesResponse200 {
+    ): Response200 {
         return self::call(
             method: Methods::GET,
             uri: '/payments/{paymentId}/captures',
@@ -26,16 +29,16 @@ final class PaymentsCapturesApi extends MollieSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => ListCapturesResponse200::class],
+            responses: [200 => Response200::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
     }
 
     public static function postByPaymentId(
         string $paymentId,
-        CreateCaptureBody $body,
+        Post $body,
         ?Connector $connector = null,
-    ): CreateCaptureResponse201 {
+    ): Response201 {
         return self::call(
             method: Methods::POST,
             uri: '/payments/{paymentId}/captures',
@@ -47,7 +50,7 @@ final class PaymentsCapturesApi extends MollieSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [201 => CreateCaptureResponse201::class],
+            responses: [201 => Response201::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
     }

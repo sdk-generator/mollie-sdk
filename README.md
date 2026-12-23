@@ -11,6 +11,10 @@ Payments, refunds, captures, chargebacks, customers, mandates, subscriptions, or
 
 > Unofficial. Not affiliated with, endorsed by or supported by Mollie B.V. See [NOTICE.md](NOTICE.md).
 
+## Runtime 4 preview
+
+Import [`Post`](docs/OPERATIONS.md#dto-imports) from `MollieSDK\DTOs\Payments`. The following sections describe the published Runtime 3 package.
+
 ## Why this SDK
 
 - **Generated from a Postman collection.** Mollie published its API as Postman collections with a saved example answer for each request; the generator reads the collection and infers the models from those answers.

@@ -5,7 +5,8 @@ namespace MollieSDK\Api;
 
 use \UnexpectedValueException;
 use \MollieSDK\MollieSDK;
-use \MollieSDK\DTO\{CreatePaymentRefundBody, Refund, RefundList};
+use \MollieSDK\DTOs\{Refund, RefundList};
+use \MollieSDK\DTOs\Payments\ByPaymentId\Refunds\Post;
 use \MollieSDK\Path\PaymentIdRefundIdPath;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
@@ -33,7 +34,7 @@ final class PaymentsRefundsApi extends MollieSDK
 
     public static function postByPaymentId(
         string $paymentId,
-        CreatePaymentRefundBody $body,
+        Post $body,
         ?Connector $connector = null,
     ): Refund {
         return self::call(

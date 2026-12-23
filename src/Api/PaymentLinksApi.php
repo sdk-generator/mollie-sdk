@@ -5,7 +5,8 @@ namespace MollieSDK\Api;
 
 use \UnexpectedValueException;
 use \MollieSDK\MollieSDK;
-use \MollieSDK\DTO\{CreatePaymentLinkBody, PaymentLink, PaymentLinkList};
+use \MollieSDK\DTOs\{PaymentLink, PaymentLinkList};
+use \MollieSDK\DTOs\PaymentLinks\Post;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\{Headers, UriParams};
@@ -34,7 +35,7 @@ final class PaymentLinksApi extends MollieSDK
     }
 
     public static function post(
-        CreatePaymentLinkBody $body,
+        Post $body,
         ?Connector $connector = null,
     ): PaymentLink {
         return self::call(

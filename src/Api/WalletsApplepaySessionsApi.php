@@ -4,14 +4,14 @@ declare(strict_types=1);
 namespace MollieSDK\Api;
 
 use \MollieSDK\MollieSDK;
-use \MollieSDK\DTO\RequestApplePayPaymentSessionBody;
+use \MollieSDK\DTOs\Wallets\Applepay\Sessions\Post;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 
 final class WalletsApplepaySessionsApi extends MollieSDK
 {
     public static function post(
-        RequestApplePayPaymentSessionBody $body,
+        Post $body,
         ?Connector $connector = null,
     ): void {
         self::call(

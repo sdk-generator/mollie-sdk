@@ -5,7 +5,8 @@ namespace MollieSDK\Api;
 
 use \UnexpectedValueException;
 use \MollieSDK\MollieSDK;
-use \MollieSDK\DTO\{ChargebackList, GetPaymentChargebackResponse200};
+use \MollieSDK\DTOs\ChargebackList;
+use \MollieSDK\DTOs\Payments\ByPaymentId\Chargebacks\ById\Get\Response200;
 use \MollieSDK\Path\IdPaymentIdPath;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
@@ -34,7 +35,7 @@ final class PaymentsChargebacksApi extends MollieSDK
     public static function getByPaymentIdAndId(
         IdPaymentIdPath $path,
         ?Connector $connector = null,
-    ): GetPaymentChargebackResponse200 {
+    ): Response200 {
         return self::call(
             method: Methods::GET,
             uri: '/payments/{paymentId}/chargebacks/{id}',
@@ -44,7 +45,7 @@ final class PaymentsChargebacksApi extends MollieSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetPaymentChargebackResponse200::class],
+            responses: [200 => Response200::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
     }

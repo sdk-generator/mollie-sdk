@@ -5,7 +5,8 @@ namespace MollieSDK\Api;
 
 use \UnexpectedValueException;
 use \MollieSDK\MollieSDK;
-use \MollieSDK\DTO\{GetTerminalResponse200, ListTerminalsResponse200};
+use \MollieSDK\DTOs\Terminals\ByTerminalId\Get\Response200 as Response2002;
+use \MollieSDK\DTOs\Terminals\Get\Response200;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
@@ -14,7 +15,7 @@ final class TerminalsApi extends MollieSDK
 {
     public static function get(
         ?Connector $connector = null,
-    ): ListTerminalsResponse200 {
+    ): Response200 {
         return self::call(
             method: Methods::GET,
             uri: '/terminals',
@@ -23,7 +24,7 @@ final class TerminalsApi extends MollieSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => ListTerminalsResponse200::class],
+            responses: [200 => Response200::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
     }
@@ -31,7 +32,7 @@ final class TerminalsApi extends MollieSDK
     public static function getByTerminalId(
         string $terminalId,
         ?Connector $connector = null,
-    ): GetTerminalResponse200 {
+    ): Response2002 {
         return self::call(
             method: Methods::GET,
             uri: '/terminals/{terminalId}',
@@ -41,7 +42,7 @@ final class TerminalsApi extends MollieSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetTerminalResponse200::class],
+            responses: [200 => Response2002::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
     }

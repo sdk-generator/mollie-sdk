@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace MollieSDK\Collections;
 
-use \MollieSDK\DTO\CreateShipmentBodyLinesItem;
+use \MollieSDK\DTOs\Orders\ByOrderId\Shipments\Post\Lines\Item;
 use \TypedArray\TypedCollection;
 
 final class CreateShipmentBodyLines extends TypedCollection
 {
-    protected CreateShipmentBodyLinesItem $type;
+    protected Item $type;
 }

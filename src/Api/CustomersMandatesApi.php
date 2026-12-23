@@ -5,7 +5,9 @@ namespace MollieSDK\Api;
 
 use \UnexpectedValueException;
 use \MollieSDK\MollieSDK;
-use \MollieSDK\DTO\{CreateMandateBody, ListMandatesResponse200, Mandate};
+use \MollieSDK\DTOs\Mandate;
+use \MollieSDK\DTOs\Customers\ByCustomerId\Mandates\Post;
+use \MollieSDK\DTOs\Customers\ByCustomerId\Mandates\Get\Response200;
 use \MollieSDK\Path\CustomerIdIdPath;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
@@ -16,7 +18,7 @@ final class CustomersMandatesApi extends MollieSDK
     public static function getByCustomerId(
         string $customerId,
         ?Connector $connector = null,
-    ): ListMandatesResponse200 {
+    ): Response200 {
         return self::call(
             method: Methods::GET,
             uri: '/customers/{customerId}/mandates',
@@ -26,14 +28,14 @@ final class CustomersMandatesApi extends MollieSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => ListMandatesResponse200::class],
+            responses: [200 => Response200::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
     }
 
     public static function postByCustomerId(
         string $customerId,
-        CreateMandateBody $body,
+        Post $body,
         ?Connector $connector = null,
     ): Mandate {
         return self::call(

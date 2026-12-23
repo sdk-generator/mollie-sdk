@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace MollieSDK\Collections;
 
-use \MollieSDK\DTO\ListOrdersResponse200EmbeddedOrdersItem;
+use \MollieSDK\DTOs\Orders\Get\Response200\Embedded\Orders\Item;
 use \TypedArray\TypedCollection;
 
 final class ListOrdersResponse200EmbeddedOrders extends TypedCollection
 {
-    protected ListOrdersResponse200EmbeddedOrdersItem $type;
+    protected Item $type;
 }

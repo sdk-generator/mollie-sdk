@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace MollieSDK\Collections;
 
-use \MollieSDK\DTO\GetMethodResponse200PricingItem;
+use \MollieSDK\DTOs\Methods\ByMethodId\Get\Response200\Pricing\Item;
 use \TypedArray\TypedCollection;
 
 final class GetMethodResponse200Pricing extends TypedCollection
 {
-    protected GetMethodResponse200PricingItem $type;
+    protected Item $type;
 }

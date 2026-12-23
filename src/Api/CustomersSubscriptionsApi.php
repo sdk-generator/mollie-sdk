@@ -5,9 +5,10 @@ namespace MollieSDK\Api;
 
 use \UnexpectedValueException;
 use \MollieSDK\MollieSDK;
-use \MollieSDK\DTO\{
-    CancelSubscriptionResponse200, CreateSubscriptionBody, Subscription, SubscriptionList, UpdateSubscriptionBody
-};
+use \MollieSDK\DTOs\{Subscription, SubscriptionList};
+use \MollieSDK\DTOs\Customers\ByCustomerId\Subscriptions\Post;
+use \MollieSDK\DTOs\Customers\ByCustomerId\Subscriptions\ById\Patch;
+use \MollieSDK\DTOs\Customers\ByCustomerId\Subscriptions\ById\Delete\Response200;
 use \MollieSDK\Path\CustomerIdIdPath;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
@@ -35,7 +36,7 @@ final class CustomersSubscriptionsApi extends MollieSDK
 
     public static function postByCustomerId(
         string $customerId,
-        CreateSubscriptionBody $body,
+        Post $body,
         ?Connector $connector = null,
     ): Subscription {
         return self::call(
@@ -57,7 +58,7 @@ final class CustomersSubscriptionsApi extends MollieSDK
     public static function deleteByCustomerIdAndId(
         CustomerIdIdPath $path,
         ?Connector $connector = null,
-    ): CancelSubscriptionResponse200 {
+    ): Response200 {
         return self::call(
             method: Methods::DELETE,
             uri: '/customers/{customerId}/subscriptions/{id}',
@@ -67,7 +68,7 @@ final class CustomersSubscriptionsApi extends MollieSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => CancelSubscriptionResponse200::class],
+            responses: [200 => Response200::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
     }
@@ -92,7 +93,7 @@ final class CustomersSubscriptionsApi extends MollieSDK
 
     public static function patchByCustomerIdAndId(
         CustomerIdIdPath $path,
-        UpdateSubscriptionBody $body,
+        Patch $body,
         ?Connector $connector = null,
     ): Subscription {
         return self::call(

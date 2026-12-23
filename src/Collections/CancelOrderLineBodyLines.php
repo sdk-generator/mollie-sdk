@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace MollieSDK\Collections;
 
-use \MollieSDK\DTO\CancelOrderLineBodyLinesItem;
+use \MollieSDK\DTOs\Orders\ByOrderId\Lines\Delete\Lines\Item;
 use \TypedArray\TypedCollection;
 
 final class CancelOrderLineBodyLines extends TypedCollection
 {
-    protected CancelOrderLineBodyLinesItem $type;
+    protected Item $type;
 }

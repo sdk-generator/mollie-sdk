@@ -1,0 +1,24 @@
+<?php
+declare(strict_types=1);
+
+namespace MollieSDK\DTOs\Customers\ByCustomerId\Payments;
+
+use \MollieSDK\DTOs\{Amount, Metadata};
+use \SDKRuntime\Models\DTO;
+
+final class Post extends DTO
+{
+    public ?Amount $amount;
+
+    public string $description;
+
+    public string $locale;
+
+    public ?Metadata $metadata;
+
+    public string $method;
+
+    public string $redirectUrl;
+
+    public string $webhookUrl;
+}

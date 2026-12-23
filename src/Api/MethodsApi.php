@@ -5,7 +5,8 @@ namespace MollieSDK\Api;
 
 use \UnexpectedValueException;
 use \MollieSDK\MollieSDK;
-use \MollieSDK\DTO\{GetMethodResponse200, MethodList};
+use \MollieSDK\DTOs\MethodList;
+use \MollieSDK\DTOs\Methods\ByMethodId\Get\Response200;
 use \MollieSDK\Query\ListPaymentMethodsQuery;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
@@ -34,7 +35,7 @@ final class MethodsApi extends MollieSDK
     public static function getByMethodId(
         string $methodId,
         ?Connector $connector = null,
-    ): GetMethodResponse200 {
+    ): Response200 {
         return self::call(
             method: Methods::GET,
             uri: '/methods/{methodId}',
@@ -44,7 +45,7 @@ final class MethodsApi extends MollieSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetMethodResponse200::class],
+            responses: [200 => Response200::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
     }

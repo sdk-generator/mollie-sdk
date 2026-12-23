@@ -5,7 +5,9 @@ namespace MollieSDK\Api;
 
 use \UnexpectedValueException;
 use \MollieSDK\MollieSDK;
-use \MollieSDK\DTO\{CancelOrderLineBody, Order, UpdateOrderLineBody};
+use \MollieSDK\DTOs\Order;
+use \MollieSDK\DTOs\Orders\ByOrderId\Lines\Delete;
+use \MollieSDK\DTOs\Orders\ByOrderId\Lines\ById\Patch;
 use \MollieSDK\Path\IdOrderIdPath;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
@@ -15,7 +17,7 @@ final class OrdersLinesApi extends MollieSDK
 {
     public static function deleteByOrderId(
         string $orderId,
-        CancelOrderLineBody $body,
+        Delete $body,
         ?Connector $connector = null,
     ): void {
         self::call(
@@ -36,7 +38,7 @@ final class OrdersLinesApi extends MollieSDK
 
     public static function patchByOrderIdAndId(
         IdOrderIdPath $path,
-        UpdateOrderLineBody $body,
+        Patch $body,
         ?Connector $connector = null,
     ): Order {
         return self::call(

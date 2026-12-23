@@ -5,7 +5,10 @@ namespace MollieSDK\Api;
 
 use \UnexpectedValueException;
 use \MollieSDK\MollieSDK;
-use \MollieSDK\DTO\{CreateShipmentBody, ListShipmentsResponse200, Shipment, Shipment2, UpdateShipmentBody};
+use \MollieSDK\DTOs\{Shipment, Shipment2};
+use \MollieSDK\DTOs\Orders\ByOrderId\Shipments\Post;
+use \MollieSDK\DTOs\Orders\ByOrderId\Shipments\ById\Patch;
+use \MollieSDK\DTOs\Orders\ByOrderId\Shipments\Get\Response200;
 use \MollieSDK\Path\IdOrderIdPath;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
@@ -16,7 +19,7 @@ final class OrdersShipmentsApi extends MollieSDK
     public static function getByOrderId(
         string $orderId,
         ?Connector $connector = null,
-    ): ListShipmentsResponse200 {
+    ): Response200 {
         return self::call(
             method: Methods::GET,
             uri: '/orders/{orderId}/shipments',
@@ -26,14 +29,14 @@ final class OrdersShipmentsApi extends MollieSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => ListShipmentsResponse200::class],
+            responses: [200 => Response200::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
     }
 
     public static function postByOrderId(
         string $orderId,
-        CreateShipmentBody $body,
+        Post $body,
         ?Connector $connector = null,
     ): Shipment {
         return self::call(
@@ -72,7 +75,7 @@ final class OrdersShipmentsApi extends MollieSDK
 
     public static function patchByOrderIdAndId(
         IdOrderIdPath $path,
-        UpdateShipmentBody $body,
+        Patch $body,
         ?Connector $connector = null,
     ): Shipment {
         return self::call(

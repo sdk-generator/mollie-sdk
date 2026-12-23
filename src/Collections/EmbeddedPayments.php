@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace MollieSDK\Collections;
 
-use \MollieSDK\DTO\EmbeddedPaymentsItem;
+use \MollieSDK\DTOs\Embedded\Payments\Item;
 use \TypedArray\TypedCollection;
 
 final class EmbeddedPayments extends TypedCollection
 {
-    protected EmbeddedPaymentsItem $type;
+    protected Item $type;
 }

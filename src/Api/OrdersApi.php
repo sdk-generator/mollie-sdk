@@ -5,7 +5,11 @@ namespace MollieSDK\Api;
 
 use \UnexpectedValueException;
 use \MollieSDK\MollieSDK;
-use \MollieSDK\DTO\{CreateOrderBody, GetOrderResponse200, ListOrdersResponse200, Order, UpdateOrderBody};
+use \MollieSDK\DTOs\Order;
+use \MollieSDK\DTOs\Orders\Post;
+use \MollieSDK\DTOs\Orders\ByOrderId\Patch;
+use \MollieSDK\DTOs\Orders\ByOrderId\Get\Response200 as Response2002;
+use \MollieSDK\DTOs\Orders\Get\Response200;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
@@ -14,7 +18,7 @@ final class OrdersApi extends MollieSDK
 {
     public static function get(
         ?Connector $connector = null,
-    ): ListOrdersResponse200 {
+    ): Response200 {
         return self::call(
             method: Methods::GET,
             uri: '/orders',
@@ -23,13 +27,13 @@ final class OrdersApi extends MollieSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => ListOrdersResponse200::class],
+            responses: [200 => Response200::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
     }
 
     public static function post(
-        CreateOrderBody $body,
+        Post $body,
         ?Connector $connector = null,
     ): Order {
         return self::call(
@@ -68,7 +72,7 @@ final class OrdersApi extends MollieSDK
     public static function getByOrderId(
         string $orderId,
         ?Connector $connector = null,
-    ): GetOrderResponse200 {
+    ): Response2002 {
         return self::call(
             method: Methods::GET,
             uri: '/orders/{orderId}',
@@ -78,14 +82,14 @@ final class OrdersApi extends MollieSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetOrderResponse200::class],
+            responses: [200 => Response2002::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
     }
 
     public static function patchByOrderId(
         string $orderId,
-        UpdateOrderBody $body,
+        Patch $body,
         ?Connector $connector = null,
     ): Order {
         return self::call(

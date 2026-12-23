@@ -5,10 +5,12 @@ namespace MollieSDK\Api;
 
 use \UnexpectedValueException;
 use \MollieSDK\MollieSDK;
-use \MollieSDK\DTO\{
-    CreatePaymentBody, CreatePaymentResponse201, GetPaymentResponse200, PaymentList, UpdatePaymentBody,
-    UpdatePaymentResponse200
-};
+use \MollieSDK\DTOs\PaymentList;
+use \MollieSDK\DTOs\Payments\Post;
+use \MollieSDK\DTOs\Payments\ByPaymentId\Patch;
+use \MollieSDK\DTOs\Payments\ByPaymentId\Get\Response200;
+use \MollieSDK\DTOs\Payments\ByPaymentId\Patch\Response200 as Response2002;
+use \MollieSDK\DTOs\Payments\Post\Response201;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\{Headers, UriParams};
@@ -37,9 +39,9 @@ final class PaymentsApi extends MollieSDK
     }
 
     public static function post(
-        CreatePaymentBody $body,
+        Post $body,
         ?Connector $connector = null,
-    ): CreatePaymentResponse201 {
+    ): Response201 {
         return self::call(
             method: Methods::POST,
             uri: '/payments',
@@ -50,7 +52,7 @@ final class PaymentsApi extends MollieSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [201 => CreatePaymentResponse201::class],
+            responses: [201 => Response201::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
     }
@@ -76,7 +78,7 @@ final class PaymentsApi extends MollieSDK
     public static function getByPaymentId(
         string $paymentId,
         ?Connector $connector = null,
-    ): GetPaymentResponse200 {
+    ): Response200 {
         return self::call(
             method: Methods::GET,
             uri: '/payments/{paymentId}',
@@ -86,16 +88,16 @@ final class PaymentsApi extends MollieSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetPaymentResponse200::class],
+            responses: [200 => Response200::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
     }
 
     public static function patchByPaymentId(
         string $paymentId,
-        UpdatePaymentBody $body,
+        Patch $body,
         ?Connector $connector = null,
-    ): UpdatePaymentResponse200 {
+    ): Response2002 {
         return self::call(
             method: Methods::PATCH,
             uri: '/payments/{paymentId}',
@@ -107,7 +109,7 @@ final class PaymentsApi extends MollieSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => UpdatePaymentResponse200::class],
+            responses: [200 => Response2002::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
     }

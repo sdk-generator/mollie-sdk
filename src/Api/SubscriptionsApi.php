@@ -5,7 +5,7 @@ namespace MollieSDK\Api;
 
 use \UnexpectedValueException;
 use \MollieSDK\MollieSDK;
-use \MollieSDK\DTO\SubscriptionList;
+use \MollieSDK\DTOs\SubscriptionList;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 

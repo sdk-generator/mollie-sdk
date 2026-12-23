@@ -5,7 +5,7 @@ namespace MollieSDK\Api;
 
 use \UnexpectedValueException;
 use \MollieSDK\MollieSDK;
-use \MollieSDK\DTO\MethodList;
+use \MollieSDK\DTOs\MethodList;
 use \MollieSDK\Query\ListAllPaymentMethodsQuery;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
