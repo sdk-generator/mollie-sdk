@@ -11,14 +11,14 @@
 
 ## Requirements
 
-- Generate `src/` from the API contract with `sdk-generator 4.0.0`. The SDK requires `sdk-generator/sdk-runtime ^3.0.0` (namespace `SDKGenerator\Runtime`).
+- Generate `src/` with [SDK Generator 6.0.0](https://github.com/sdk-generator/sdk-generator/tree/v6.0.0) from the pinned contract. Confirm that `sdk-generator/sdk-runtime ^5.0`, `sdk-generator/sdk-client ^0.2.0` and `sdk-generator/typed-array ^2.0` are available from Packagist.
 
 ## Regenerating
 
 ```bash
 git clone https://github.com/mollie/postman-collection mollie && git -C mollie checkout d399ad28bfb83583c1d7edff8a700335da8348d4
 php contract/prepare.php "mollie/Postman Collections/Mollie_v2_API_-_APIKey_authentication.json" mollie.json
-git clone --branch v3.0.0 --depth 1 https://github.com/sdk-generator/sdk-generator && (cd sdk-generator && composer install)
+git clone --branch v6.0.0 --depth 1 https://github.com/sdk-generator/sdk-generator && (cd sdk-generator && composer install)
 php sdk-generator/bin/generate-sdk.php mollie.json build MollieSDK sdk-generator/mollie-sdk
 rm -rf src && cp -r build/src src
 ```
