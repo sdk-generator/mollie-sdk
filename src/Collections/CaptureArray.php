@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace MollieSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\MollieSDK\DTOs\Capture> */
-final class CaptureArray extends \TypedArray\TypedArray
+use \MollieSDK\DTOs\Capture;
+use \TypedArray\TypedCollection;
+
+final class CaptureArray extends TypedCollection
 {
-    protected string $expected_type = \MollieSDK\DTOs\Capture::class;
+    protected Capture $type;
 }

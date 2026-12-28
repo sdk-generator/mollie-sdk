@@ -1,10 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace MollieSDK\DTOs;
 
-final class Embedded extends \SDKGenerator\Runtime\DTO
+use \MollieSDK\Collections\Embedded\Payments;
+use \SDKRuntime\Models\DTO;
+
+final class Embedded extends DTO
 {
-    public \MollieSDK\Collections\Embedded\PaymentsArray $payments;
+    public Payments $payments;
 }

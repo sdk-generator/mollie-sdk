@@ -1,28 +1,21 @@
 <?php
-
 declare(strict_types=1);
 
 namespace MollieSDK\DTOs;
 
-final class Link17 extends \SDKGenerator\Runtime\DTO
-{
-    public \MollieSDK\DTOs\SelfDTO $customer;
-    public \MollieSDK\DTOs\SelfDTO $documentation;
-    public \MollieSDK\DTOs\SelfDTO $mandate;
-    public \MollieSDK\DTOs\SelfDTO $payments;
-    public \MollieSDK\DTOs\SelfDTO $profile;
-    public \MollieSDK\DTOs\SelfDTO $self;
+use \SDKRuntime\Models\DTO;
 
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'customer' => $value instanceof \stdClass ? $this->customer = new \MollieSDK\DTOs\SelfDTO($value) : parent::assignMember($name, $value),
-            'documentation' => $value instanceof \stdClass ? $this->documentation = new \MollieSDK\DTOs\SelfDTO($value) : parent::assignMember($name, $value),
-            'mandate' => $value instanceof \stdClass ? $this->mandate = new \MollieSDK\DTOs\SelfDTO($value) : parent::assignMember($name, $value),
-            'payments' => $value instanceof \stdClass ? $this->payments = new \MollieSDK\DTOs\SelfDTO($value) : parent::assignMember($name, $value),
-            'profile' => $value instanceof \stdClass ? $this->profile = new \MollieSDK\DTOs\SelfDTO($value) : parent::assignMember($name, $value),
-            'self' => $value instanceof \stdClass ? $this->self = new \MollieSDK\DTOs\SelfDTO($value) : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+final class Link17 extends DTO
+{
+    public ?SelfModel $customer;
+
+    public ?SelfModel $documentation;
+
+    public ?SelfModel $mandate;
+
+    public ?SelfModel $payments;
+
+    public ?SelfModel $profile;
+
+    public ?SelfModel $self;
 }

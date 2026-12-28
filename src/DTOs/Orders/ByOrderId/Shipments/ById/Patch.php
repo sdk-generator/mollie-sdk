@@ -1,18 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace MollieSDK\DTOs\Orders\ByOrderId\Shipments\ById;
 
-final class Patch extends \SDKGenerator\Runtime\DTO
-{
-    public \MollieSDK\DTOs\Tracking $tracking;
+use \MollieSDK\DTOs\Tracking;
+use \SDKRuntime\Models\DTO;
 
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'tracking' => $value instanceof \stdClass ? $this->tracking = new \MollieSDK\DTOs\Tracking($value) : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+final class Patch extends DTO
+{
+    public Tracking $tracking;
 }

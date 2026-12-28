@@ -1,19 +1,15 @@
 <?php
-
 declare(strict_types=1);
 
 namespace MollieSDK\DTOs\Orders\ByOrderId\Shipments;
 
-final class Post extends \SDKGenerator\Runtime\DTO
-{
-    public \MollieSDK\Collections\Orders\ByOrderId\Shipments\Post\ShipmentsLinesArray $lines;
-    public \MollieSDK\DTOs\Tracking $tracking;
+use \MollieSDK\Collections\Orders\ByOrderId\Shipments\Post\Lines;
+use \MollieSDK\DTOs\Tracking;
+use \SDKRuntime\Models\DTO;
 
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'tracking' => $value instanceof \stdClass ? $this->tracking = new \MollieSDK\DTOs\Tracking($value) : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+final class Post extends DTO
+{
+    public Lines $lines;
+
+    public Tracking $tracking;
 }

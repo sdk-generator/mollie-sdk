@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace MollieSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\MollieSDK\DTOs\Shipment2> */
-final class Shipment2Array extends \TypedArray\TypedArray
+use \MollieSDK\DTOs\Shipment2;
+use \TypedArray\TypedCollection;
+
+final class Shipment2Array extends TypedCollection
 {
-    protected string $expected_type = \MollieSDK\DTOs\Shipment2::class;
+    protected Shipment2 $type;
 }

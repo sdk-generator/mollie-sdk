@@ -1,20 +1,13 @@
 <?php
-
 declare(strict_types=1);
 
 namespace MollieSDK\DTOs;
 
-final class Link5 extends \SDKGenerator\Runtime\DTO
-{
-    public \MollieSDK\DTOs\SelfDTO $documentation;
-    public \MollieSDK\DTOs\SelfDTO $self;
+use \SDKRuntime\Models\DTO;
 
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'documentation' => $value instanceof \stdClass ? $this->documentation = new \MollieSDK\DTOs\SelfDTO($value) : parent::assignMember($name, $value),
-            'self' => $value instanceof \stdClass ? $this->self = new \MollieSDK\DTOs\SelfDTO($value) : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+final class Link5 extends DTO
+{
+    public ?SelfModel $documentation;
+
+    public ?SelfModel $self;
 }

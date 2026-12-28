@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace MollieSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\MollieSDK\DTOs\Line> */
-final class LineArray extends \TypedArray\TypedArray
+use \MollieSDK\DTOs\Line;
+use \TypedArray\TypedCollection;
+
+final class LineArray extends TypedCollection
 {
-    protected string $expected_type = \MollieSDK\DTOs\Line::class;
+    protected Line $type;
 }

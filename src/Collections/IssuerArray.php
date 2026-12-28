@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace MollieSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\MollieSDK\DTOs\Issuer> */
-final class IssuerArray extends \TypedArray\TypedArray
+use \MollieSDK\DTOs\Issuer;
+use \TypedArray\TypedCollection;
+
+final class IssuerArray extends TypedCollection
 {
-    protected string $expected_type = \MollieSDK\DTOs\Issuer::class;
+    protected Issuer $type;
 }

@@ -1,10 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace MollieSDK\DTOs;
 
-final class Embedded2 extends \SDKGenerator\Runtime\DTO
+use \MollieSDK\Collections\Embedded2\Methods;
+use \SDKRuntime\Models\DTO;
+
+final class Embedded2 extends DTO
 {
-    public \MollieSDK\Collections\Embedded2\MethodsArray $methods;
+    public Methods $methods;
 }

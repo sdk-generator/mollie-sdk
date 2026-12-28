@@ -1,10 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace MollieSDK\DTOs\Orders\ByOrderId\Lines;
 
-final class Delete extends \SDKGenerator\Runtime\DTO
+use \MollieSDK\Collections\Orders\ByOrderId\Lines\Delete\Lines;
+use \SDKRuntime\Models\DTO;
+
+final class Delete extends DTO
 {
-    public \MollieSDK\Collections\Orders\ByOrderId\Lines\Delete\LinesLinesArray $lines;
+    public Lines $lines;
 }

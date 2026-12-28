@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace MollieSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\MollieSDK\DTOs\Refund> */
-final class RefundArray extends \TypedArray\TypedArray
+use \MollieSDK\DTOs\Refund;
+use \TypedArray\TypedCollection;
+
+final class RefundArray extends TypedCollection
 {
-    protected string $expected_type = \MollieSDK\DTOs\Refund::class;
+    protected Refund $type;
 }

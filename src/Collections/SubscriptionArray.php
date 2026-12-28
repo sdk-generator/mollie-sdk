@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace MollieSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\MollieSDK\DTOs\Subscription> */
-final class SubscriptionArray extends \TypedArray\TypedArray
+use \MollieSDK\DTOs\Subscription;
+use \TypedArray\TypedCollection;
+
+final class SubscriptionArray extends TypedCollection
 {
-    protected string $expected_type = \MollieSDK\DTOs\Subscription::class;
+    protected Subscription $type;
 }

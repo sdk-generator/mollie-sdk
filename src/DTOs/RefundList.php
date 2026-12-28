@@ -1,22 +1,15 @@
 <?php
-
 declare(strict_types=1);
 
 namespace MollieSDK\DTOs;
 
-final class RefundList extends \SDKGenerator\Runtime\DTO
-{
-    public \MollieSDK\DTOs\Embedded3 $_embedded;
-    public \MollieSDK\DTOs\Link2 $_links;
-    public int $count;
+use \SDKRuntime\Models\DTO;
 
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            '_embedded' => $value instanceof \stdClass ? $this->_embedded = new \MollieSDK\DTOs\Embedded3($value) : parent::assignMember($name, $value),
-            '_links' => $value instanceof \stdClass ? $this->_links = new \MollieSDK\DTOs\Link2($value) : parent::assignMember($name, $value),
-            'count' => is_int($value) ? $this->count = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+final class RefundList extends DTO
+{
+    public Embedded3 $_embedded;
+
+    public Link2 $_links;
+
+    public int $count;
 }
