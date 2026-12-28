@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\DTOs;
 
-use \MollieSDK\Collections\ShipmentLines;
+use \MollieSDK\Collections\Shipment\Lines;
 use \SDKRuntime\Models\DTO;
 
 final class Shipment extends DTO
@@ -14,7 +14,7 @@ final class Shipment extends DTO
 
     public string $id;
 
-    public ShipmentLines $lines;
+    public Lines $lines;
 
     public string $orderId;
 

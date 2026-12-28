@@ -6,3 +6,7 @@
   - the collection is named `Mollie API` (it is `Mollie v2 API - APIKey authentication`, which would name the SDK's facade `MollieV2APIAPIKeyAuthenticationSDK`);
   - the saved answer of *List subscription* is a single subscription in the published collection; the live API answers a HAL list, so the copy wraps that subscription in one (`count`, `_embedded.subscriptions`, `_links`).
 - Nothing else is changed.
+
+## Operation coverage
+
+The 62 saved requests describe 61 distinct method and path pairs. `List order refunds` points to the same payment refunds path as `List payment refunds`. The separate [order refunds GET](https://docs.mollie.com/reference/list-order-refunds-1) is deprecated and absent from the collection. The [public OpenAPI document](https://github.com/mollie/openapi/blob/main/specs.yaml) and this snapshot cover different sets of operations. Review the order endpoints before changing sources.

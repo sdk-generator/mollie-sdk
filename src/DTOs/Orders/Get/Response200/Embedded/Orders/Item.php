@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\DTOs\Orders\Get\Response200\Embedded\Orders;
 
-use \MollieSDK\Collections\ListOrdersResponse200EmbeddedOrdersItemLines;
+use \MollieSDK\Collections\Orders\Get\Response200\Embedded\Orders\Item\Lines;
 use \MollieSDK\DTOs\{Amount, BillingAddress2};
 use \MollieSDK\DTOs\Orders\Get\Response200\Embedded\Orders\Item\{Links, ShippingAddress};
 use \SDKRuntime\Models\DTO;
@@ -36,7 +36,7 @@ final class Item extends DTO
 
     public bool $isCancelable;
 
-    public ListOrdersResponse200EmbeddedOrdersItemLines $lines;
+    public Lines $lines;
 
     public string $locale;
 

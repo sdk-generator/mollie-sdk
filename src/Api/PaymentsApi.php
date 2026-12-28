@@ -9,7 +9,7 @@ use \MollieSDK\DTOs\PaymentList;
 use \MollieSDK\DTOs\Payments\Post;
 use \MollieSDK\DTOs\Payments\ByPaymentId\Patch;
 use \MollieSDK\DTOs\Payments\ByPaymentId\Get\Response200;
-use \MollieSDK\DTOs\Payments\ByPaymentId\Patch\Response200 as Response2002;
+use \MollieSDK\DTOs\Payments\ByPaymentId\Patch\Response200 as PatchResponse200;
 use \MollieSDK\DTOs\Payments\Post\Response201;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
@@ -97,7 +97,7 @@ final class PaymentsApi extends MollieSDK
         string $paymentId,
         Patch $body,
         ?Connector $connector = null,
-    ): Response2002 {
+    ): PatchResponse200 {
         return self::call(
             method: Methods::PATCH,
             uri: '/payments/{paymentId}',
@@ -109,7 +109,7 @@ final class PaymentsApi extends MollieSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => Response2002::class],
+            responses: [200 => PatchResponse200::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
     }

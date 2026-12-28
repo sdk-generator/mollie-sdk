@@ -7,7 +7,7 @@ use \UnexpectedValueException;
 use \MollieSDK\MollieSDK;
 use \MollieSDK\DTOs\MethodList;
 use \MollieSDK\DTOs\Methods\ByMethodId\Get\Response200;
-use \MollieSDK\Query\ListPaymentMethodsQuery;
+use \MollieSDK\Query\Methods\Get;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
@@ -15,7 +15,7 @@ use \SDKRuntime\Request\UriParams;
 final class MethodsApi extends MollieSDK
 {
     public static function get(
-        ?ListPaymentMethodsQuery $query = null,
+        ?Get $query = null,
         ?Connector $connector = null,
     ): MethodList {
         return self::call(

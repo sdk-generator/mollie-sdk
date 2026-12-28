@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\DTOs\Orders\ByOrderId\Get;
 
-use \MollieSDK\Collections\GetOrderResponse200Lines;
+use \MollieSDK\Collections\LineArray;
 use \MollieSDK\DTOs\{Amount, BillingAddress3, Embedded, Link12, Metadata, ShippingAddress};
 use \SDKRuntime\Models\DTO;
 
@@ -27,7 +27,7 @@ final class Response200 extends DTO
 
     public bool $isCancelable;
 
-    public GetOrderResponse200Lines $lines;
+    public LineArray $lines;
 
     public string $locale;
 

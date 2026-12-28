@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace MollieSDK\DTOs\Customers\Get\Response200;
 
-use \MollieSDK\Collections\ListCustomersResponse200EmbeddedCustomers;
+use \MollieSDK\Collections\CustomerArray;
 use \SDKRuntime\Models\DTO;
 
 final class Embedded extends DTO
 {
-    public ListCustomersResponse200EmbeddedCustomers $customers;
+    public CustomerArray $customers;
 }

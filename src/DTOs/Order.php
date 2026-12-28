@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\DTOs;
 
-use \MollieSDK\Collections\OrderLines;
+use \MollieSDK\Collections\LineArray;
 use \SDKRuntime\Models\DTO;
 
 final class Order extends DTO
@@ -24,7 +24,7 @@ final class Order extends DTO
 
     public bool $isCancelable;
 
-    public OrderLines $lines;
+    public LineArray $lines;
 
     public string $locale;
 

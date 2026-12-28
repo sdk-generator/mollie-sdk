@@ -3,7 +3,8 @@ declare(strict_types=1);
 
 namespace MollieSDK\DTOs\Methods\ByMethodId\Get;
 
-use \MollieSDK\Collections\{GetMethodResponse200Issuers, GetMethodResponse200Pricing};
+use \MollieSDK\Collections\IssuerArray;
+use \MollieSDK\Collections\Methods\ByMethodId\Get\Response200\Pricing;
 use \MollieSDK\DTOs\{Amount, Image, Link5};
 use \SDKRuntime\Models\DTO;
 
@@ -17,13 +18,13 @@ final class Response200 extends DTO
 
     public Image $image;
 
-    public GetMethodResponse200Issuers $issuers;
+    public IssuerArray $issuers;
 
     public ?Amount $maximumAmount;
 
     public ?Amount $minimumAmount;
 
-    public GetMethodResponse200Pricing $pricing;
+    public Pricing $pricing;
 
     public string $resource;
 

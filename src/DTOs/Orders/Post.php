@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace MollieSDK\DTOs\Orders;
 
-use \MollieSDK\Collections\CreateOrderBodyLines;
+use \MollieSDK\Collections\Orders\Post\Lines;
 use \MollieSDK\DTOs\{Amount, BillingAddress2, Metadata, ShippingAddress};
 use \SDKRuntime\Models\DTO;
 
@@ -15,7 +15,7 @@ final class Post extends DTO
 
     public string $consumerDateOfBirth;
 
-    public CreateOrderBodyLines $lines;
+    public Lines $lines;
 
     public string $locale;
 

@@ -3,13 +3,13 @@ declare(strict_types=1);
 
 namespace MollieSDK\DTOs\Orders\ByOrderId\Shipments;
 
-use \MollieSDK\Collections\CreateShipmentBodyLines;
+use \MollieSDK\Collections\Orders\ByOrderId\Shipments\Post\Lines;
 use \MollieSDK\DTOs\Tracking;
 use \SDKRuntime\Models\DTO;
 
 final class Post extends DTO
 {
-    public CreateShipmentBodyLines $lines;
+    public Lines $lines;
 
     public Tracking $tracking;
 }

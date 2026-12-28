@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace MollieSDK\DTOs;
 
-use \MollieSDK\Collections\EmbeddedPayments;
+use \MollieSDK\Collections\Embedded\Payments;
 use \SDKRuntime\Models\DTO;
 
 final class Embedded extends DTO
 {
-    public EmbeddedPayments $payments;
+    public Payments $payments;
 }

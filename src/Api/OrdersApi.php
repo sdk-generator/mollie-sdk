@@ -8,7 +8,7 @@ use \MollieSDK\MollieSDK;
 use \MollieSDK\DTOs\Order;
 use \MollieSDK\DTOs\Orders\Post;
 use \MollieSDK\DTOs\Orders\ByOrderId\Patch;
-use \MollieSDK\DTOs\Orders\ByOrderId\Get\Response200 as Response2002;
+use \MollieSDK\DTOs\Orders\ByOrderId\Get\Response200 as GetResponse200;
 use \MollieSDK\DTOs\Orders\Get\Response200;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
@@ -72,7 +72,7 @@ final class OrdersApi extends MollieSDK
     public static function getByOrderId(
         string $orderId,
         ?Connector $connector = null,
-    ): Response2002 {
+    ): GetResponse200 {
         return self::call(
             method: Methods::GET,
             uri: '/orders/{orderId}',
@@ -82,7 +82,7 @@ final class OrdersApi extends MollieSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => Response2002::class],
+            responses: [200 => GetResponse200::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
     }
